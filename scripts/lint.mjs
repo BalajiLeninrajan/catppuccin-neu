@@ -85,7 +85,7 @@ const CHECKS = {
    var() and color-mix(in srgb), then checks each PAIRS row with the default
    tokens and with the prefers-contrast: more tokens. */
 const GROUNDS = ["--cn-surface-page", "--cn-surface-raised", "--cn-surface-overlay"];
-const TEXT_GROUNDS = [...GROUNDS, "--cn-surface-sunken"];
+const TEXT_GROUNDS = [...GROUNDS, "--cn-surface-sunken", "--cn-surface-field"];
 const STATUS = ["--cn-danger", "--cn-warning", "--cn-success", "--cn-info"];
 const fill = (role, pct) => `color-mix(in srgb, var(${role}) ${pct}%, transparent)`;
 
@@ -104,6 +104,7 @@ const PAIRS = [
   ["--cn-fg-on-accent", ["--cn-interactive", "--cn-interactive-hover"], 4.5, "text on the primary and on a chosen option"],
   ...STATUS.map((s) => [s, GROUNDS, 4.5, "status text"]),
   ...STATUS.map((s) => [s, GROUNDS.flatMap((g) => [[fill(s, 4), g], [fill(s, 12), g]]), 4.5, "status text on its own tint and wash"]),
+  ["--cn-fg-faint", ["--cn-surface-disabled"], 3, "a disabled button's label"],
   ["--cn-focus", GROUNDS, 3, "the focus ring"],
   ["--cn-interactive", TEXT_GROUNDS, 3, "a chosen, checked or filled control"],
   ["--control-mark", ["--cn-surface-sunken"], 3, "the mark of an off control"],

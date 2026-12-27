@@ -34,7 +34,7 @@ export default function InputPage() {
   return (
     <Doc
       title="Input & field"
-      lede="Text inputs, selects and textareas are crust wells carved into whatever they sit on."
+      lede="Text inputs, selects and textareas are carved into whatever they sit on."
     >
       <Demo title="Field" classes="field">
         <div class="sc-grid">

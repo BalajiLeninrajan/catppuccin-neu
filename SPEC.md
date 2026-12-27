@@ -18,7 +18,7 @@ run a browser. A page that loads the CSS from the CDN can fetch it at
 - **Dark only.** There is no light palette, and the CSS answers the contrast, motion, transparency, forced-colors, pointer and hover media queries.
 - **Shadows, not outlines.** The page, panels and controls share the base fill, and only a dark shadow lifts one off another. Nothing draws a border, a rule or a light edge. The focus ring is the one outline.
 - **A shadow is never the only cue.** Black on base reaches about 1.28:1 at most, so a dim screen loses it. Solid mauve marks a chosen option, a mauve label marks a pressable one, and an off control carries a pale mark on crust.
-- **Overlays take a lighter step** and anything below the ground is crust.
+- **Overlays take a lighter step** and anything below the ground is crust, except a field. A field is a faint grey, `--cn-surface-field`, carved on every side.
 - **A carve is darkness only.** One dark wall falls from the top left, with no light lip, inner glow or colored inner shadow.
 - **Mauve is interaction.** Red, yellow, green and blue are danger, warning, success and info, and every other hue marks identity only, as an `--accent`.
 - **One signal per item.** Color goes on data marks, and text takes the accent only when the text is the mark, never in a sentence.
@@ -51,13 +51,14 @@ Light comes from the top left. Every surface sits at one of five heights.
 
 | Height | What draws it | Who |
 | --- | --- | --- |
-| below the ground | crust under `--neu-inset` or `--neu-inset-soft` | fields, wells, the code wells, off controls, steps, the open accordion, the disabled primary |
+| below the ground | crust under `--neu-inset` or `--neu-inset-soft`, or `--cn-surface-field` under `--neu-inset-field` for fields and open slots | fields, wells, the code wells, off controls, steps, the open accordion |
 | the ground | base | the page, the topbar, ghost buttons, table rows |
 | raised, a control | base under `--neu-raised-soft` | secondary buttons, segmented options, link and button chips, a panel in a panel |
 | raised, a panel | base under `--neu-raised` | panels, the tilted panel |
 | floating | `--shadow-pop`, with base on dialogs and drawers and the overlay fill on toasts and tooltips | dialogs, drawers, toasts, tooltips |
 
-- A raised control deepens its shadow on hover and carves in while held. It never moves. Ghost, icon and text buttons and table rows answer with a fill or a color.
+- A raised control deepens its shadow on hover. A press moves it one level down and never two: raised goes flush, and a flush ghost or icon button carves in. Only a chosen option rests carved.
+- A disabled button is a flat grey body on `--cn-surface-disabled` with a dim label. A disabled ghost is only a dim label.
 - A chosen option, a checked control and the primary are solid mauve with the ramp and the grain. Chosen and checked ones are pressed in with `--neu-inset-fill`, and the primary is raised.
 - Off controls show `--control-mark`, a pale dot or paddle, on crust. The switch paddle is flat, has no shadow and slides straight across.
 - Edges are 1px borders on `--edge`, `--edge-soft`, `--edge-strong` and `--control-edge`. All four are transparent until `prefers-contrast: more`, and forced colors paints them.

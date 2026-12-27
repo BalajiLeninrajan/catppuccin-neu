@@ -161,7 +161,7 @@ export default function ChipPage() {
         title="Classes and tokens"
         rows={[
           { name: ".chip", values: "span, a or button", notes: "A flat grey label for one fact. One line." },
-          { name: ":is(a, button).chip", values: ":disabled", notes: "Raised, with a mauve label. Presses in." },
+          { name: ":is(a, button).chip", values: ":disabled", notes: "Raised, with a mauve label. Goes flush while held, and flat grey when disabled." },
           { name: ".tag", values: "span", notes: "A tinted status label in --tone. Always holds a word." },
           { name: ".chip svg / .tag svg", values: "one leading glyph", notes: "Decorative, aria-hidden." },
           { name: "--tone", values: ".cn-tone-danger / -warning / -success / -info · .cn-tone-red / -green / -peach / -yellow / -blue / -mauve", default: "var(--cn-info)", notes: "Set it with a tone utility or inline." },

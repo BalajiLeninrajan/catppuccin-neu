@@ -9,16 +9,17 @@ on a dim screen, so fills, text and marks now carry every state.
 
 - The page takes the base fill, the same as a panel. `--cn-surface-page` is `--base` in place of `--mantle`. A page that paints mantle itself switches to `--cn-surface-page`.
 - Panels, controls, fields, tables, headers and overlays draw no line. `--edge`, `--edge-soft`, `--edge-strong` and `--control-edge` are transparent, and `prefers-contrast: more` gives them a color. A page that used one to draw its own line needs its own color.
-- Raised surfaces cast one dark shadow with no contact edge, lit top edge or light side. Controls no longer lift or slide. Hover deepens the shadow and a press carves in.
+- Raised surfaces cast one dark shadow with no contact edge, lit top edge or light side. Controls no longer lift or slide. Hover deepens the shadow. A press moves one level down: raised goes flush, and a flush ghost carves in.
+- Disabled buttons, chips and segmented options are one flat grey body with a dim label, on `--cn-surface-disabled`.
 - Chosen options are solid mauve with the primary's ramp and grain: segmented options, engaged ghost buttons, the current step and `.cn-engaged`. They were a mauve wash inside a mauve rim.
 - Secondary buttons, ghost buttons, link and button chips and unchosen segmented options take a mauve label. Ghosts inside a `nav` stay in the body color until chosen.
 - An empty checkbox or radio shows a pale dot on crust. Both are 22px, and a chosen radio is solid mauve with a dark dot. `--control-mark` colors the dot and the off paddle.
 - The switch paddle is a flat 22px square that slides across with no tilt, spring or shadow, and looks the same size on and off.
-- Fields are filled with crust. An invalid field takes a red fill and a glyph in place of the red ring. A read-only field is plain text with no rule.
+- Fields take a faint grey fill, `--cn-surface-field`, carved on every side by `--neu-inset-field`. An invalid field takes a red fill and a glyph in place of the red ring. A read-only field is plain text with no rule.
 - Body text is `--text` and muted text `--subtext-1`, each one stop brighter. Field, choice, tag and `.cn-label` text is 600. The stacked `.stat` label is no longer uppercase.
 - Radii: panel 24px, card 16px, control 14px, chip 8px, and new `--cn-radius-control-sm` (10px) and `--cn-radius-check` (6px). Fields take the control radius. Chips, steps and marks take the chip radius in place of a full pill. Compact density steps every radius down.
 - `.cn-grid-*` gaps are 24 to 48px, and 24px at compact density. Segmented options sit 16px apart.
-- The progress track is 12px and `.is-lg` 16px. The slider thumb is mauve.
+- The progress track is 12px and `.is-lg` 16px. The slider track is 6px, with a flat 12px mauve thumb.
 - The tilted panel turns 1.4deg and drops its plate.
 - `.accent-card` keeps its colored plate. `--plate` and `--hard-offset` now apply to it alone.
 - Renamed: `.btn-ghost.is-dashed` is `.btn-ghost.is-slot`, a carve in place of a dashed outline.

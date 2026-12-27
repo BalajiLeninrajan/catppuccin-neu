@@ -218,7 +218,7 @@ export default function ButtonPage() {
           { name: ".btn.is-icon", values: ".cn-tone-* · .is-lg", notes: "Square, glyph only. Needs aria-label." },
           { name: ".btn-text", notes: "Inline text button with no padding." },
           { name: ".is-sm / .is-lg", values: "on .btn", notes: "Toolbar size, and the one hero action." },
-          { name: ":disabled", notes: "Dims and loses its shadow. Drops focus." },
+          { name: ":disabled", notes: "A flat grey body with a dim label. Drops focus." },
           { name: "[aria-disabled=\"true\"]", values: "on .btn", notes: "Looks disabled, stays focusable." },
           { name: "[aria-busy=\"true\"]", values: "on .btn", notes: "A spinner replaces the label. The width holds." },
           { name: "--grain", default: ".22", notes: "Grain on solid accent fills. 0 turns it off." },

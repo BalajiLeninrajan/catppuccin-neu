@@ -58,7 +58,7 @@ export default function SliderPage() {
   return (
     <Doc
       title="Slider"
-      lede="A range input on a carved track. The fill runs mauve up to a raised round thumb."
+      lede="A range input on a carved track. The fill runs mauve up to a small flat thumb."
     >
       <p class="cn-copy">
         Put <code class="cn-code-inline">.slider</code> on an <code class="cn-code-inline">input type="range"</code>.
@@ -127,7 +127,7 @@ export default function SliderPage() {
       <Props
         title="Classes and tokens"
         rows={[
-          { name: ".slider", values: "input[type=\"range\"]", notes: "A carved track with a raised round thumb." },
+          { name: ".slider", values: "input[type=\"range\"]", notes: "A carved track with a small flat thumb." },
           { name: "--value", values: "0% to 100%", default: "0%", notes: "Where the fill stops outside Firefox." },
           { name: ":disabled", values: "on the input", notes: "Dims the slider." },
         ]}

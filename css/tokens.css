@@ -58,6 +58,10 @@
   --cn-surface-raised: var(--base);
   --cn-surface-overlay: color-mix(in srgb, var(--surface-0) 90%, var(--base));
   --cn-surface-sunken: var(--crust);
+  /* A field is a faint grey carved on every side. The fill keeps the box
+     findable on a screen too dim to show the shadow. */
+  --cn-surface-field: color-mix(in srgb, var(--surface-0) 45%, var(--base));
+  --cn-surface-disabled: color-mix(in srgb, var(--surface-0) 50%, var(--base)); /* a flat, dead button */
 
   /* Type roles. */
   --cn-type-micro-size: .75rem;
@@ -138,10 +142,12 @@
   --neu-raised: 16px 18px 38px var(--neu-dark);           /* panels */
   --neu-raised-soft: 6px 6px 14px var(--neu-dark);        /* controls, a panel in a panel */
   --neu-raised-hover: 8px 8px 18px var(--neu-dark);       /* a control under the pointer */
-  --neu-raised-sm: 2px 3px 7px rgb(8 8 14 / .6);          /* avatars, marks, the slider thumb */
+  --neu-raised-sm: 2px 3px 7px rgb(8 8 14 / .6);          /* avatars, marks */
   /* A carve is one dark wall from the top left, with no light layer. */
   --neu-inset: inset 4px 4px 10px var(--neu-dark);
   --neu-inset-soft: inset 2px 2px 6px rgb(8 8 14 / .7);
+  --neu-inset-field: inset 3px 3px 8px rgb(8 8 14 / .75), inset -2px -2px 6px rgb(8 8 14 / .45);
+  --neu-inset-invalid: inset 6px 7px 14px rgb(8 8 14 / .8);
   /* The same wall on a solid accent fill. */
   --neu-inset-fill: inset 3px 3px 8px rgb(17 17 27 / .42);
   /* The border sits outside that wall, so it takes the wall's edge values.
@@ -282,6 +288,8 @@
   --cn-radius-chip: 6px;
   --cn-grid-gap: var(--space-5);
   --neu-raised: 8px 9px 20px var(--neu-dark);
+  --neu-inset-field: inset 2px 2px 6px rgb(8 8 14 / .75), inset -1px -1px 4px rgb(8 8 14 / .45);
+  --neu-inset-invalid: inset 3px 4px 8px rgb(8 8 14 / .8);
   --neu-raised-soft: 3px 3px 8px var(--neu-dark);
   --neu-raised-hover: 4px 4px 10px var(--neu-dark);
   --band-h: 44px;

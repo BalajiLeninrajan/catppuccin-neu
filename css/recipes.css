@@ -227,10 +227,11 @@
 .btn.is-lg > svg { width: 18px; height: 18px; }
 
 /* ── Press ──────────────────────────────────────────────────────────────────
-   A control rests on a soft shadow. Hover deepens it and a press carves in. */
+   A press moves one level down. Raised goes flush, and flush goes carved.
+   Only a chosen option stays carved.                                       */
 :is(.btn-primary, .btn-secondary, .segmented > *) { box-shadow: var(--neu-raised-soft); }
 :is(.btn-primary, .btn-secondary, .segmented > *):hover:not(:disabled, [aria-disabled="true"]) { box-shadow: var(--neu-raised-hover); }
-:is(.btn-secondary, .segmented > *):active:not(:disabled, [aria-disabled="true"]) { box-shadow: var(--neu-inset); }
+:is(.btn-primary, .btn-secondary, .segmented > *):active:not(:disabled, [aria-disabled="true"]) { box-shadow: none; }
 
 /* Primary. The ramp runs under the border, so the border stays transparent. */
 .btn-primary {
@@ -242,16 +243,17 @@
   background-origin: border-box;
 }
 .btn-primary:hover:not(:disabled, [aria-disabled="true"]) { --cn-fill: var(--cn-interactive-hover); }
-.btn-primary:active:not(:disabled, [aria-disabled="true"]) { border-color: var(--cn-fill-edge); box-shadow: var(--neu-inset-fill); }
-/* Disabled primary: flat and sunken under the soft carve. The border stays
-   so the size holds. A busy primary keeps its fill. */
-.btn-primary:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
-  --cn-fill: var(--cn-surface-sunken);
+/* Disabled: a flat grey body with a dim label, the same for every button with
+   a body. A busy button keeps its own fill and shadow. */
+:is(.btn-primary, .btn-secondary, .btn-ghost.is-slot):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]),
+.segmented > :disabled:not(.active, [aria-pressed="true"], [aria-checked="true"]),
+:is(a, button).chip:disabled {
+  --cn-fill: var(--cn-surface-disabled);
   color: var(--cn-fg-faint);
-  border: 1px solid transparent;
-  background-image: none;
-  box-shadow: var(--cn-well-ring), var(--neu-inset-soft);
+  background: var(--cn-surface-disabled);
+  box-shadow: none;
   opacity: 1;
+  cursor: not-allowed;
 }
 .btn-primary:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"])::before { opacity: 0; }
 
@@ -289,18 +291,13 @@
   border: 1px solid var(--edge);
   background: var(--cn-surface-raised);
 }
-/* Disabled secondary: flat. A busy secondary keeps its shadow. */
-.btn-secondary:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
-  color: var(--cn-fg-muted);
-  box-shadow: none;
-}
-
 /* Ghost: no fill and no shadow, only the mauve label. */
 .btn-ghost {
   color: var(--cn-interactive);
   border: 1px solid var(--edge-soft);
   background: transparent;
 }
+.btn-ghost:is(:disabled, [aria-disabled="true"]):not(.is-danger, [aria-busy="true"]) { color: var(--cn-fg-muted); }
 /* A nav is all links already, so its labels stay plain until chosen. */
 :where(nav) .btn-ghost { color: var(--cn-fg-body); }
 /* An engaged ghost keeps its fill under the pointer. */
@@ -316,13 +313,12 @@
 /* An open slot, such as an add row: a carve waiting to be filled. */
 .btn-ghost.is-slot {
   border-radius: var(--cn-radius-card);
-  background: var(--cn-surface-sunken);
-  box-shadow: var(--neu-inset);
+  background: var(--cn-surface-field);
+  box-shadow: var(--neu-inset-field);
 }
-.btn-ghost.is-slot:hover:not(:disabled, [aria-disabled="true"]) {
-  color: var(--cn-interactive-hover);
-  background: color-mix(in srgb, var(--cn-interactive) 12%, var(--cn-surface-sunken));
-}
+.btn-ghost.is-slot:hover:not(:disabled, [aria-disabled="true"]) { color: var(--cn-interactive-hover); background: var(--cn-surface-field); }
+/* Already carved, so a press only goes deeper. */
+.btn-ghost.is-slot:active:not(:disabled, [aria-disabled="true"]) { box-shadow: var(--neu-inset-field), var(--neu-inset); }
 
 /* Icon button: a square at the small height, tinted toward --tone on hover. */
 .btn.is-icon {
@@ -408,7 +404,8 @@
   letter-spacing: 0;
 }
 
-/* Fields are crust, so the well still reads when the carve does not. */
+/* Fields: a faint grey fill, carved on every side. --cn-field-glyph holds the
+   select's chevron or the invalid mark. */
 .input,
 .field input, .field select, .field textarea {
   width: 100%;
@@ -417,15 +414,18 @@
   color: var(--cn-fg);
   border: 0;
   border-radius: var(--cn-radius-control);
-  background: var(--cn-surface-sunken);
-  box-shadow: var(--cn-field-ring), var(--neu-inset);
+  background-color: var(--cn-surface-field);
+  background-image: var(--cn-field-glyph, none);
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  background-size: var(--cn-field-glyph-size, 18px);
+  box-shadow: var(--cn-field-ring), var(--neu-inset-field);
   font-family: var(--sans);
   font-size: var(--cn-type-ui-size);
   font-weight: var(--cn-type-label-weight);
   letter-spacing: normal;
   text-transform: none;
   font-variant-numeric: tabular-nums;
-  transition: background-color var(--t-fast);
 }
 :is(textarea.input, .field textarea) {
   height: auto;
@@ -436,8 +436,6 @@
 :is(.input, .field :is(input, textarea))::placeholder { color: var(--cn-fg-placeholder); }
 /* Fields ring on :focus, pointer included, since typing follows either way. */
 :is(.input, .field :is(input, select, textarea)):focus { outline: 2px solid var(--cn-focus); outline-offset: 3px; }
-/* background-color only, so a select keeps its chevron. */
-:is(.input, .field :is(input, select, textarea)):hover:not(:disabled, :focus, [readonly], [aria-invalid="true"]) { background-color: color-mix(in srgb, var(--surface-0) 35%, var(--cn-surface-sunken)); }
 /* iOS Safari zooms a focused field under 16px. A literal 1rem, because
    compact density steps the body role to 15px. */
 @media (pointer: coarse) {
@@ -453,14 +451,11 @@
 .field:has([aria-invalid="true"]), .input[aria-invalid="true"] { --tone: var(--cn-danger); }
 /* Invalid: a red fill, and a glyph in the field unless it is a select. */
 .field:has([aria-invalid="true"]) :is(input, select, textarea):not(.checkbox, .radio, .switch, .slider),
-.input[aria-invalid="true"] { background-color: color-mix(in srgb, var(--tone) 20%, var(--cn-surface-sunken)); }
+.input[aria-invalid="true"] { --neu-inset-field: var(--neu-inset-invalid); background-color: color-mix(in srgb, var(--tone) 20%, var(--cn-surface-sunken)); }
 .field:has([aria-invalid="true"]) :is(input, textarea):not(.checkbox, .radio, .switch, .slider),
 .input[aria-invalid="true"]:not(select) {
   padding-inline-end: calc(var(--space-6) + var(--space-2));
-  background-image: var(--cn-invalid-image);
-  background-repeat: no-repeat;
-  background-position: right var(--space-3) center;
-  background-size: 18px;
+  --cn-field-glyph: var(--cn-invalid-image);
 }
 :is(textarea.input, .field textarea)[aria-invalid="true"] { background-position: right var(--space-3) top var(--space-3); }
 .field:has([aria-invalid="true"]) small { color: var(--cn-fg-body); }
@@ -494,10 +489,8 @@
 :is(select.input, .field select) {
   appearance: none;
   padding-inline-end: calc(var(--space-6) + var(--space-2));
-  background-image: var(--cn-chevron-image);
-  background-repeat: no-repeat;
-  background-position: right var(--space-3) center;
-  background-size: 15px;
+  --cn-field-glyph: var(--cn-chevron-image);
+  --cn-field-glyph-size: 15px;
   cursor: pointer;
 }
 
@@ -614,7 +607,7 @@
 }
 /* A chosen option that is disabled keeps its fill and only dims. */
 .segmented > :disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
-.segmented > :disabled:not(.active, [aria-pressed="true"], [aria-checked="true"]) { color: var(--cn-fg-muted); box-shadow: none; }
+.segmented > :disabled small { color: inherit; }
 .segmented b { font: inherit; }
 /* The chosen label is dark on mauve, so it goes one weight up. */
 .segmented > :is(.active, [aria-pressed="true"], [aria-checked="true"]) { font-weight: var(--cn-type-heading-weight); }
@@ -693,14 +686,7 @@
   transition: color var(--t-fast), box-shadow var(--t-fast) var(--ease-out);
 }
 :is(a, button).chip:hover { color: var(--cn-interactive-hover); box-shadow: var(--neu-raised-hover); }
-:is(a, button).chip:active { box-shadow: var(--neu-inset); }
-:is(a, button).chip:disabled {
-  opacity: var(--disabled-opacity);
-  color: var(--cn-fg-muted);
-  box-shadow: none;
-  cursor: not-allowed;
-}
-
+:is(a, button).chip:active { box-shadow: none; }
 /* Status tag: set the color with .cn-tone-*. */
 .tag {
   padding: var(--space-1) var(--space-2);
@@ -1497,8 +1483,8 @@ dialog:is(.modal, .drawer)[open]::backdrop { opacity: 1; }
    Firefox fills the track natively. Elsewhere the consumer keeps --value
    in step with the input.                                                  */
 .slider {
-  --slider-track: 8px;
-  --slider-thumb: 20px;
+  --slider-track: 6px;
+  --slider-thumb: 12px;
   width: 100%;
   height: 24px;
   margin: 0;
@@ -1512,32 +1498,30 @@ dialog:is(.modal, .drawer)[open]::backdrop { opacity: 1; }
   background: linear-gradient(90deg, var(--cn-interactive) var(--value, 0%), var(--crust) 0);
   box-shadow: var(--neu-inset-soft);
 }
-.slider::-moz-range-track { height: 8px; border-radius: 999px; background: var(--crust); box-shadow: var(--neu-inset-soft); }
-.slider::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--cn-interactive); }
+.slider::-moz-range-track { height: 6px; border-radius: 999px; background: var(--crust); box-shadow: var(--neu-inset-soft); }
+.slider::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--cn-interactive); }
 .slider::-webkit-slider-thumb {
-  width: 20px;
-  height: 20px;
+  width: 12px;
+  height: 12px;
   margin-top: calc((var(--slider-track) - var(--slider-thumb)) / 2);
   appearance: none;
   border: 0;
   border-radius: 50%;
   background: var(--cn-interactive);
-  box-shadow: var(--neu-raised-sm);
   transition: scale var(--t-fast) var(--ease-spring);
 }
 .slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
+  width: 12px;
+  height: 12px;
   border: 0;
   border-radius: 50%;
   background: var(--cn-interactive);
-  box-shadow: var(--neu-raised-sm);
   transition: scale var(--t-fast) var(--ease-spring);
 }
 .slider:hover:not(:disabled)::-webkit-slider-thumb { background: var(--cn-interactive-hover); }
 .slider:hover:not(:disabled)::-moz-range-thumb { background: var(--cn-interactive-hover); }
-.slider:active::-webkit-slider-thumb { scale: .92; transition-timing-function: var(--ease-out); transition-duration: var(--t-press); }
-.slider:active::-moz-range-thumb { scale: .92; transition-timing-function: var(--ease-out); transition-duration: var(--t-press); }
+.slider:active::-webkit-slider-thumb { scale: 1.25; transition-timing-function: var(--ease-out); transition-duration: var(--t-press); }
+.slider:active::-moz-range-thumb { scale: 1.25; transition-timing-function: var(--ease-out); transition-duration: var(--t-press); }
 .slider:disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
 /* Undoes the field carve rules, so the slider keeps its own track. */
 .field .slider { height: 24px; padding: 0; border-radius: 0; background: transparent; box-shadow: none; }

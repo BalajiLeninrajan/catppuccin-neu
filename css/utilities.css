@@ -14,7 +14,7 @@
 .cn-pressable:hover:not(:disabled, [aria-disabled="true"])  { box-shadow: var(--neu-raised-hover); }
 /* A touch screen keeps :hover after a tap, so only the press runs there. */
 @media (hover: none) { .cn-pressable:hover:not(:active) { box-shadow: var(--neu-raised-soft); } }
-.cn-pressable:active:not(:disabled, [aria-disabled="true"]) { box-shadow: var(--neu-inset); transition-duration: var(--t-press); }
+.cn-pressable:active:not(:disabled, [aria-disabled="true"]) { box-shadow: none; transition-duration: var(--t-press); }
 
 /* ── Type roles ─────────────────────────────────────────────────────────────
    Pick by role. Only the microlabel is uppercase.                          */
