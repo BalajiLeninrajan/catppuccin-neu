@@ -57,7 +57,7 @@ export default function StepperPage() {
       <Props
         title="Classes"
         rows={[
-          { name: ".stepper", values: "wrapper", notes: "Styles every direct child as a pill." },
+          { name: ".stepper", values: "wrapper", notes: "Styles every direct child as a step." },
           { name: "[aria-current=\"step\"]", values: "or .active", notes: "The current phase." },
           { name: ".is-done", values: "on a child", notes: "A completed phase." },
           { name: "child element", values: "span, button or a", notes: "Buttons or links when phases can be revisited." },

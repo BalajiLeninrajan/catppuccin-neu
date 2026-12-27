@@ -64,7 +64,7 @@ export default function StatPage() {
       </Demo>
 
       <p class="cn-copy">
-        Stack inline rows in a <code class="cn-code-inline">.cn-divide</code> for hairlines between them.
+        Stack inline rows in a <code class="cn-code-inline">.cn-divide</code> so they part under prefers-contrast: more.
       </p>
 
       <Props
@@ -74,7 +74,7 @@ export default function StatPage() {
           { name: ".stat > p", values: "optional note", notes: "A line under the value." },
           { name: ".stat.is-lg", values: "large tile", default: "--accent: var(--mauve)", notes: "A larger figure in the accent. Text-colored inside an accent card." },
           { name: ".stat.is-inline", values: "label and value row", notes: "The label at the start, a b or strong at the end." },
-          { name: ".cn-divide > .stat.is-inline", values: "row stack", notes: "Hairlines between rows." },
+          { name: ".cn-divide > .stat.is-inline", values: "row stack", notes: "Edges between rows under prefers-contrast: more." },
         ]}
       />
 

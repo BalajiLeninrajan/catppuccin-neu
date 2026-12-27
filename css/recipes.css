@@ -1,6 +1,9 @@
 /* ── Component recipes ──────────────────────────────────────────────────────
-   Recipes read tokens and contract properties only (--accent, --tone,
-   --plate, the density knobs). Requires tokens.css. Layer: cn.recipes.     */
+   Shadow is the look. Solid fills, text and icons carry the meaning, because
+   a shadow alone vanishes on a dim screen. Borders are transparent and only
+   show under prefers-contrast: more and forced colors.
+   Recipes read tokens and contract properties only (--accent, --tone, the
+   density knobs). Requires tokens.css. Layer: cn.recipes.     */
 
 /* ── Surfaces ───────────────────────────────────────────────────────────── */
 
@@ -11,9 +14,9 @@
   background: var(--cn-surface-raised);
   box-shadow: var(--neu-raised);
 }
-.panel .panel { box-shadow: var(--neu-raised-soft), var(--cn-lit-edge); }
+.panel .panel { border-radius: var(--cn-radius-card); box-shadow: var(--neu-raised-soft); }
 
-/* The one rotated hero card. It stands on the rest plate. Its prose size
+/* The one rotated aside. Its prose size
    rides on the body token because .cn-copy is a utility and outranks any
    recipe rule. */
 .panel.is-tilted {
@@ -21,13 +24,12 @@
   font-size: .9375rem;
   /* Content height, so a grid row never stretches the card. */
   align-self: start;
-  transform: rotate(1.2deg);
-  box-shadow: var(--cn-plate), var(--cn-lit-edge);
+  transform: rotate(1.4deg);
 }
 
 /* Bands: the panel header and footer, and the modal and drawer headers.
    A filled child at a panel edge follows the parent radius minus the 1px
-   border. Never use overflow: hidden, which clips tooltips and plates. */
+   border. Never use overflow: hidden, which clips tooltips and shadows. */
 .panel-header, .panel-footer, .modal > header, .drawer > header {
   min-height: var(--band-h);
   padding: var(--band-pad);
@@ -36,10 +38,13 @@
   justify-content: space-between;
   gap: var(--space-4);
 }
+/* No rule under a header, so the band gives up its padding on that side. */
 .panel-header, .modal > header, .drawer > header {
+  padding-block-end: 0;
   border-bottom: 1px solid var(--edge-soft);
 }
 .panel-footer {
+  padding-block: 0 var(--space-4);
   border-top: 1px solid var(--edge-soft);
 }
 :is(.panel-header, .modal > header, .drawer > header) :is(h2, h3) {
@@ -77,8 +82,7 @@
 .panel > .ranked-row:last-child { border-radius: 0 0 calc(var(--cn-radius-panel) - 1px) calc(var(--cn-radius-panel) - 1px); }
 .panel > .ranked-row:only-child { border-radius: calc(var(--cn-radius-panel) - 1px); }
 
-/* Well: an inset container. The ring is listed before the carve so it
-   paints over the dark wall. */
+/* Well: an inset container. The ring only shows under more contrast. */
 .well, .terminal, .codeblock, .command {
   border-radius: var(--cn-radius-card);
   background: var(--cn-surface-sunken);
@@ -130,8 +134,7 @@
   background: color-mix(in srgb, var(--cn-surface-page) 91%, transparent);
   border-bottom: 1px solid var(--edge-soft);
   backdrop-filter: blur(14px);
-  box-shadow: var(--shadow-cast),
-              var(--cn-lit-edge);
+  box-shadow: var(--shadow-cast);
 }
 /* Where scroll-driven animation works, the cast fades in over the first 60px. */
 @supports (animation-timeline: scroll()) {
@@ -183,14 +186,15 @@
   height: 56px;
   padding: var(--space-4);
   margin-bottom: var(--space-1);
-  color: var(--cn-fg-faint);
+  color: var(--cn-interactive);
   border-radius: 50%;
+  background: var(--cn-surface-sunken);
   box-shadow: var(--neu-inset-soft);
 }
 
 /* ── Buttons ────────────────────────────────────────────────────────────────
    Compose: class="btn btn-primary". All labels sans; heights from the
-   density knobs. Modifiers: is-sm, is-lg, is-icon, and is-dashed on ghost. */
+   density knobs. Modifiers: is-sm, is-lg, is-icon, and is-slot on ghost. */
 
 .btn {
   /* Neutral base so a variant-less .btn never shows UA button chrome. */
@@ -216,37 +220,21 @@
 .btn:active:not(:disabled, [aria-disabled="true"]) { transition-timing-function: var(--ease-out); transition-duration: var(--t-press); }
 /* aria-disabled="true" looks the same but stays focusable. The consumer ignores its clicks. */
 .btn:is(:disabled, [aria-disabled="true"]) { opacity: var(--disabled-opacity); cursor: not-allowed; }
-.btn.is-sm { min-height: var(--control-h-sm); padding: 0 var(--space-3); font-size: var(--cn-type-label-size); }
+.btn.is-sm { border-radius: var(--cn-radius-control-sm); min-height: var(--control-h-sm); padding: 0 var(--space-3); font-size: var(--cn-type-label-size); }
 .btn.is-lg { min-height: calc(var(--control-h) + var(--space-3)); padding: 0 var(--space-5); gap: var(--space-3); font-size: var(--cn-type-body-size); }
 .btn > svg { width: 16px; height: 16px; flex: 0 0 auto; }
 .btn.is-sm > svg { width: 14px; height: 14px; }
 .btn.is-lg > svg { width: 18px; height: 18px; }
 
-/* ── Hard-offset press ──────────────────────────────────────────────────────
-   Hover lifts 1px. Held half-slides onto the plate, which shrinks to meet
-   it. --hard-extra holds shadow layers a recipe draws over the plate.     */
-:is(.btn-primary, .btn-secondary, .segmented > *, .accent-card),
-:is(a, button).chip {
-  --hard-extra: var(--cn-lit-edge);
-  box-shadow: var(--cn-plate), var(--hard-extra);
-}
-:is(.btn-primary, .btn-secondary, .segmented > *):hover:not(:disabled, [aria-disabled="true"]),
-:is(a, button).chip:hover,
-a:hover > .accent-card { transform: translate(-1px, -1px); }
-:is(.btn-primary, .btn-secondary, .segmented > *):active:not(:disabled, [aria-disabled="true"]),
-:is(a, button).chip:active,
-a:active > .accent-card {
-  transform: translate(calc(var(--hard-offset) / 2), calc(var(--hard-offset) / 2));
-  box-shadow: var(--cn-plate-half), var(--hard-extra);
-  transition-timing-function: var(--ease-out);
-  transition-duration: var(--t-press);
-}
+/* ── Press ──────────────────────────────────────────────────────────────────
+   A control rests on a soft shadow. Hover deepens it and a press carves in. */
+:is(.btn-primary, .btn-secondary, .segmented > *) { box-shadow: var(--neu-raised-soft); }
+:is(.btn-primary, .btn-secondary, .segmented > *):hover:not(:disabled, [aria-disabled="true"]) { box-shadow: var(--neu-raised-hover); }
+:is(.btn-secondary, .segmented > *):active:not(:disabled, [aria-disabled="true"]) { box-shadow: var(--neu-inset); }
 
 /* Primary. The ramp runs under the border, so the border stays transparent. */
 .btn-primary {
   --cn-fill: var(--cn-interactive);
-  --plate: color-mix(in srgb, var(--cn-interactive) 25%, var(--surface-0));
-  --hard-extra: inset 0 1px rgb(255 255 255 / .3), inset 0 -2px color-mix(in srgb, var(--crust) 22%, transparent);
   color: var(--cn-fg-on-accent);
   border: 1px solid transparent;
   background-color: var(--cn-fill);
@@ -254,11 +242,11 @@ a:active > .accent-card {
   background-origin: border-box;
 }
 .btn-primary:hover:not(:disabled, [aria-disabled="true"]) { --cn-fill: var(--cn-interactive-hover); }
+.btn-primary:active:not(:disabled, [aria-disabled="true"]) { border-color: var(--cn-fill-edge); box-shadow: var(--neu-inset-fill); }
 /* Disabled primary: flat and sunken under the soft carve. The border stays
    so the size holds. A busy primary keeps its fill. */
 .btn-primary:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
   --cn-fill: var(--cn-surface-sunken);
-  --hard-extra: none;
   color: var(--cn-fg-faint);
   border: 1px solid transparent;
   background-image: none;
@@ -270,11 +258,17 @@ a:active > .accent-card {
 /* ── Fill grain ─────────────────────────────────────────────────────────────
    Solid accent fills carry film grain under their content, densest at the
    bottom right. --grain sets the strength.                                 */
-:is(.btn-primary, .checkbox:checked, .mark, .progress-track span) {
+:is(.btn-primary, .checkbox:checked, .mark, .progress-track span, .switch:checked,
+  .segmented > :is(.active, [aria-pressed="true"], [aria-checked="true"]),
+  .stepper > :is(.active, [aria-current="step"]),
+  .btn-ghost:is([aria-pressed="true"], [aria-current], [aria-expanded="true"])) {
   position: relative;
   isolation: isolate;
 }
-:is(.btn-primary, .checkbox:checked, .mark, .progress-track span)::before {
+:is(.btn-primary, .checkbox:checked, .mark, .progress-track span, .switch:checked,
+  .segmented > :is(.active, [aria-pressed="true"], [aria-checked="true"]),
+  .stepper > :is(.active, [aria-current="step"]),
+  .btn-ghost:is([aria-pressed="true"], [aria-current], [aria-expanded="true"]))::before {
   content: "";
   position: absolute;
   inset: -1px;
@@ -286,62 +280,48 @@ a:active > .accent-card {
   mix-blend-mode: overlay;
   mask-image: radial-gradient(farthest-corner at 100% 100%, #000 14%, transparent 115%);
 }
-.progress-track span::before { inset: 0; }
+:is(.progress-track span, .switch:checked, .stepper > *)::before { inset: 0; }
 
-/* Secondary: base fill on the ink plate, the default for clickables. */
+/* Secondary: the ground's own fill, lifted by shadow. The mauve label marks
+   it as pressable when the shadow cannot be seen. */
 .btn-secondary {
-  color: var(--cn-fg);
+  color: var(--cn-interactive);
   border: 1px solid var(--edge);
   background: var(--cn-surface-raised);
 }
-.btn-secondary:hover:not(:disabled, [aria-disabled="true"]) {
-  border-color: color-mix(in srgb, var(--cn-interactive) 50%, var(--surface-1));
-}
-.btn-secondary:hover:not(:active, :disabled, [aria-disabled="true"]) {
-  box-shadow: var(--cn-plate-hover), var(--hard-extra);
-}
-/* Disabled secondary: a flat sunken slab. A busy secondary keeps its plate. */
+/* Disabled secondary: flat. A busy secondary keeps its shadow. */
 .btn-secondary:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
-  border-color: transparent;
-  background: var(--cn-surface-sunken);
+  color: var(--cn-fg-muted);
   box-shadow: none;
 }
 
-/* Ghost: no fill and no plate. :where() keeps the edge rule as light as
-   .btn-ghost, so hover, engaged and dashed still win. */
+/* Ghost: no fill and no shadow, only the mauve label. */
 .btn-ghost {
-  color: var(--cn-fg-body);
-  border: 1px solid transparent;
+  color: var(--cn-interactive);
+  border: 1px solid var(--edge-soft);
   background: transparent;
 }
-.btn-ghost:where(:not(.is-icon, .topbar nav *)) { border-color: var(--edge-soft); }
-/* An engaged ghost keeps its wash and rim under the pointer. */
+/* A nav is all links already, so its labels stay plain until chosen. */
+:where(nav) .btn-ghost { color: var(--cn-fg-body); }
+/* An engaged ghost keeps its fill under the pointer. */
 .btn-ghost:hover:not(:disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-current], [aria-expanded="true"]) {
   color: var(--cn-fg);
-  border-color: var(--edge);
   background: var(--hover);
 }
-.btn-ghost:active:not(:disabled, [aria-disabled="true"]) { transform: translateY(1px); box-shadow: var(--neu-inset-soft); }
-/* Three classes, so it beats the icon button's overlay-1 rest color. */
+.btn-ghost:active:not(:disabled, [aria-disabled="true"]) { box-shadow: var(--neu-inset-soft); }
+/* Three classes, so it beats the icon button's rest color. */
 .btn.btn-ghost.is-danger { --tone: var(--cn-danger); color: var(--cn-danger); }
-.btn-ghost.is-danger:hover:not(:disabled, [aria-disabled="true"]) { color: var(--cn-danger); background: color-mix(in srgb, var(--cn-danger) 12%, transparent); }
-.btn-ghost:is([aria-pressed="true"], [aria-current], [aria-expanded="true"]) {
-  transform: translateY(1px);
-  color: var(--cn-fg);
-  border-color: var(--engaged-edge);
-  background: var(--wash);
+.btn-ghost.is-danger:hover:not(:disabled, [aria-disabled="true"]) { color: var(--cn-danger); background: color-mix(in srgb, var(--cn-danger) 14%, transparent); }
+
+/* An open slot, such as an add row: a carve waiting to be filled. */
+.btn-ghost.is-slot {
+  border-radius: var(--cn-radius-card);
+  background: var(--cn-surface-sunken);
   box-shadow: var(--neu-inset);
 }
-
-.btn-ghost.is-dashed {
-  border: 1px dashed var(--surface-1);
-  border-radius: var(--cn-radius-card);
-  background: color-mix(in srgb, var(--surface-0) 16%, transparent);
-}
-.btn-ghost.is-dashed:hover:not(:disabled, [aria-disabled="true"]) {
-  color: var(--cn-interactive);
-  border-color: var(--cn-interactive);
-  background: color-mix(in srgb, var(--cn-interactive) 12%, transparent);
+.btn-ghost.is-slot:hover:not(:disabled, [aria-disabled="true"]) {
+  color: var(--cn-interactive-hover);
+  background: color-mix(in srgb, var(--cn-interactive) 12%, var(--cn-surface-sunken));
 }
 
 /* Icon button: a square at the small height, tinted toward --tone on hover. */
@@ -350,17 +330,33 @@ a:active > .accent-card {
   height: var(--control-h-sm);
   min-height: var(--control-h-sm);
   padding: 0;
+  border-radius: var(--cn-radius-control-sm);
   color: var(--cn-fg-muted);
 }
-.btn-secondary.is-icon { color: var(--cn-fg); }
-.btn.is-icon:not(.btn-secondary):hover:not(:disabled, [aria-disabled="true"]) {
+.btn-secondary.is-icon { color: var(--cn-interactive); }
+.btn.is-icon:not(.btn-secondary):hover:not(:disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-current], [aria-expanded="true"]) {
   color: var(--tone);
-  border-color: var(--tone-edge);
   background: var(--tone-wash);
 }
-.btn.is-icon:not(.btn-secondary):active:not(:disabled, [aria-disabled="true"]) { transform: translateY(1px); box-shadow: var(--neu-inset-soft); }
-.btn.is-icon.is-lg { width: var(--control-h); height: var(--control-h); min-height: var(--control-h); }
+.btn.is-icon:not(.btn-secondary):active:not(:disabled, [aria-disabled="true"]) { box-shadow: var(--neu-inset-soft); }
+.btn.is-icon.is-lg { width: var(--control-h); height: var(--control-h); min-height: var(--control-h); border-radius: var(--cn-radius-control); }
 .btn.is-icon.is-lg > svg { width: 20px; height: 20px; }
+
+/* ── Chosen ─────────────────────────────────────────────────────────────────
+   One look for every chosen option: solid mauve, pressed in, dark label.
+   .btn in the ghost selector beats the icon button's rest color.          */
+.btn.btn-ghost:is([aria-pressed="true"], [aria-current], [aria-expanded="true"]),
+.segmented > :is(.active, [aria-pressed="true"], [aria-checked="true"]),
+.segmented > :is(.active, [aria-pressed="true"], [aria-checked="true"]):is(:hover, :active):not(:disabled),
+.stepper > :is(.active, [aria-current="step"]) {
+  --cn-fill: var(--cn-interactive);
+  color: var(--cn-fg-on-accent);
+  border-color: var(--cn-fill-edge);
+  background-color: var(--cn-fill);
+  background-image: var(--cn-fill-ramp);
+  background-origin: border-box;
+  box-shadow: var(--neu-inset-fill);
+}
 
 /* Inline text button. No padding, so it sits flush with the content edge. */
 .btn-text {
@@ -394,7 +390,7 @@ a:active > .accent-card {
   width: 16px;
   height: 16px;
   margin: auto;
-  border: 2px solid var(--btn-busy-ring, var(--edge));
+  border: 2px solid var(--btn-busy-ring, var(--surface-2));
   border-top-color: var(--btn-busy-ink, var(--cn-fg));
   border-radius: 50%;
   animation: spin .8s linear infinite;
@@ -408,13 +404,11 @@ a:active > .accent-card {
   display: block;
   margin: 0 0 var(--space-2) 1px;
   color: var(--cn-fg-body);
-  font: var(--cn-type-label-weight) var(--cn-type-label-size)/var(--cn-type-label-leading) var(--sans);
+  font: var(--cn-type-ui-weight) var(--cn-type-label-size)/var(--cn-type-label-leading) var(--sans);
   letter-spacing: 0;
 }
 
-/* Fields. The background stays transparent so the parent ground shows.
-   The ring is listed first, so it paints over the carve. A plain list
-   instead of :is(), so the hero variant below can override it. */
+/* Fields are crust, so the well still reads when the carve does not. */
 .input,
 .field input, .field select, .field textarea {
   width: 100%;
@@ -422,8 +416,8 @@ a:active > .accent-card {
   padding: 0 var(--space-4);
   color: var(--cn-fg);
   border: 0;
-  border-radius: var(--cn-radius-card);
-  background: transparent;
+  border-radius: var(--cn-radius-control);
+  background: var(--cn-surface-sunken);
   box-shadow: var(--cn-field-ring), var(--neu-inset);
   font-family: var(--sans);
   font-size: var(--cn-type-ui-size);
@@ -431,7 +425,7 @@ a:active > .accent-card {
   letter-spacing: normal;
   text-transform: none;
   font-variant-numeric: tabular-nums;
-  transition: box-shadow var(--t-base) var(--ease-out);
+  transition: background-color var(--t-fast);
 }
 :is(textarea.input, .field textarea) {
   height: auto;
@@ -442,9 +436,8 @@ a:active > .accent-card {
 :is(.input, .field :is(input, textarea))::placeholder { color: var(--cn-fg-placeholder); }
 /* Fields ring on :focus, pointer included, since typing follows either way. */
 :is(.input, .field :is(input, select, textarea)):focus { outline: 2px solid var(--cn-focus); outline-offset: 3px; }
-/* Hover swaps the ring token instead of the shadow, so a validation ring, a
-   disabled field and a read-only rule keep their own shadow. */
-:is(.input, .field :is(input, select, textarea)):hover:not(:disabled, :focus) { --cn-field-ring: inset 0 0 0 1px var(--control-edge); }
+/* background-color only, so a select keeps its chevron. */
+:is(.input, .field :is(input, select, textarea)):hover:not(:disabled, :focus, [readonly], [aria-invalid="true"]) { background-color: color-mix(in srgb, var(--surface-0) 35%, var(--cn-surface-sunken)); }
 /* iOS Safari zooms a focused field under 16px. A literal 1rem, because
    compact density steps the body role to 15px. */
 @media (pointer: coarse) {
@@ -458,12 +451,18 @@ a:active > .accent-card {
   font: var(--cn-type-meta-weight) var(--cn-type-meta-size)/var(--cn-type-meta-leading) var(--sans);
 }
 .field:has([aria-invalid="true"]), .input[aria-invalid="true"] { --tone: var(--cn-danger); }
-.field:has([aria-invalid="true"]) :is(input, select, textarea),
-.input[aria-invalid="true"] {
-  /* background-color only, so an invalid select keeps its chevron. */
-  background-color: var(--tint);
-  box-shadow: inset 0 0 0 1px var(--tone), var(--neu-inset);
+/* Invalid: a red fill, and a glyph in the field unless it is a select. */
+.field:has([aria-invalid="true"]) :is(input, select, textarea):not(.checkbox, .radio, .switch, .slider),
+.input[aria-invalid="true"] { background-color: color-mix(in srgb, var(--tone) 20%, var(--cn-surface-sunken)); }
+.field:has([aria-invalid="true"]) :is(input, textarea):not(.checkbox, .radio, .switch, .slider),
+.input[aria-invalid="true"]:not(select) {
+  padding-inline-end: calc(var(--space-6) + var(--space-2));
+  background-image: var(--cn-invalid-image);
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  background-size: 18px;
 }
+:is(textarea.input, .field textarea)[aria-invalid="true"] { background-position: right var(--space-3) top var(--space-3); }
 .field:has([aria-invalid="true"]) small { color: var(--cn-fg-body); }
 .field:has([aria-invalid="true"]) small::before {
   content: "";
@@ -478,20 +477,19 @@ a:active > .accent-card {
 
 :is(.input, .field :is(input, select, textarea)):disabled {
   color: var(--cn-fg-faint);
-  box-shadow: var(--cn-carve-ring), var(--neu-inset-soft);
+  background-color: transparent;
+  box-shadow: var(--cn-field-ring), var(--neu-inset-soft);
   cursor: not-allowed;
 }
 :is(.input, .field :is(input, textarea)):disabled::placeholder { color: var(--cn-fg-faint); }
-/* Read-only reads as printed text: no carve, a rule underneath. */
+/* Read-only reads as printed text: no carve and no fill. */
 :is(.input, .field :is(input, textarea))[readonly] {
   color: var(--cn-fg-body);
+  padding-inline: 1px;   /* lines up with the label */
   background: transparent;
-  box-shadow: inset 0 -1px 0 var(--edge);
-  border-radius: 0;
+  box-shadow: none;
   cursor: default;
 }
-/* A focused read-only field takes the control radius back for its ring. */
-:is(.input, .field :is(input, textarea))[readonly]:focus { border-radius: var(--cn-radius-control); }
 .field:has(:disabled) label { color: var(--cn-fg-faint); }
 :is(select.input, .field select) {
   appearance: none;
@@ -582,66 +580,53 @@ a:active > .accent-card {
   left: var(--space-4);
   width: 18px;
   height: 18px;
-  color: var(--cn-fg-faint);
+  color: var(--cn-interactive);
   transform: translateY(-50%);
   pointer-events: none;
 }
 .input-icon .input, .input-icon input { padding-inline-start: calc(var(--space-6) + var(--space-3)); }
 
 /* ── Segmented / preset control ─────────────────────────────────────────────
-   Options rest on the plate. The chosen one presses in.                    */
+   Options rest on a soft shadow. The chosen one fills solid mauve.         */
 
 .segmented {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: var(--space-2);
+  gap: var(--cn-segment-gap, var(--space-4));  /* room for each option's cast */
 }
+[data-density="compact"] .segmented, .segmented[data-density="compact"] { --cn-segment-gap: var(--space-2); }
 .segmented > * {
   min-height: calc(var(--control-h) + var(--space-3));
   padding: var(--space-3) var(--space-4);
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--cn-fg-body);
+  color: var(--cn-interactive);
   border: 1px solid var(--edge);
   border-radius: var(--cn-radius-control);
-  background: var(--cn-surface-raised);
+  background-color: var(--cn-surface-raised);
+  font: var(--cn-type-ui-weight) var(--cn-type-ui-size)/var(--cn-type-body-leading) var(--sans);
   text-align: start;
+  text-decoration: none;
   cursor: pointer;
-  transition: transform var(--t-fast) var(--ease-spring), box-shadow var(--t-fast) var(--ease-spring),
-              background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+  transition: box-shadow var(--t-fast) var(--ease-out), background-color var(--t-fast), color var(--t-fast);
 }
-.segmented > *:hover { border-color: color-mix(in srgb, var(--cn-interactive) 40%, var(--surface-1)); }
-/* A chosen option that is disabled keeps the engaged carve below and only dims. */
-.segmented > :disabled {
-  opacity: var(--disabled-opacity);
-  border-color: transparent;
-  background: var(--cn-surface-sunken);
-  box-shadow: none;
-  cursor: not-allowed;
-}
-.segmented > :is(.active, [aria-pressed="true"], [aria-checked="true"]),
-.segmented > :is(.active, [aria-pressed="true"], [aria-checked="true"]):hover,
-.segmented > :is(.active, [aria-pressed="true"], [aria-checked="true"]):active {
-  transform: translateY(1px);
-  color: var(--cn-fg);
-  border-color: var(--engaged-edge);
-  background: var(--wash);
-  box-shadow: var(--neu-inset);
-}
-.segmented b { font-family: var(--sans); font-size: var(--cn-type-ui-size); font-weight: var(--cn-type-ui-weight); }
-.segmented :is(.active, [aria-pressed="true"], [aria-checked="true"]) b { color: var(--cn-interactive); }
+/* A chosen option that is disabled keeps its fill and only dims. */
+.segmented > :disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
+.segmented > :disabled:not(.active, [aria-pressed="true"], [aria-checked="true"]) { color: var(--cn-fg-muted); box-shadow: none; }
+.segmented b { font: inherit; }
+/* The chosen label is dark on mauve, so it goes one weight up. */
+.segmented > :is(.active, [aria-pressed="true"], [aria-checked="true"]) { font-weight: var(--cn-type-heading-weight); }
 .segmented > * > svg { width: 16px; height: 16px; flex: 0 0 auto; }
-.segmented small { color: var(--cn-fg-muted); font-size: var(--cn-type-meta-size); }
-/* --cn-fg-muted is too dim on the chosen option's wash. */
-.segmented :is(.active, [aria-pressed="true"], [aria-checked="true"]) small { color: var(--cn-fg-body); }
+.segmented small { color: var(--cn-fg-muted); font-size: var(--cn-type-meta-size); font-weight: var(--cn-type-meta-weight); }
+.segmented > :is(.active, [aria-pressed="true"], [aria-checked="true"]) small { color: inherit; font-weight: var(--cn-type-label-weight); }
 .segmented label:has(input:focus-visible) {
   outline: 2px solid var(--cn-focus);
   outline-offset: 3px;
 }
 
-.segmented.is-stacked { grid-auto-flow: row; gap: var(--space-3); }
+.segmented.is-stacked { grid-auto-flow: row; }
 .segmented.is-stacked > * { min-height: calc(var(--control-h) + var(--space-5)); padding: var(--space-3) var(--space-4); }
 .segmented.is-stacked b { font-size: var(--cn-type-lede-size); }
 .segmented.is-stacked small { font-size: var(--cn-type-meta-size); }
@@ -659,15 +644,11 @@ a:active > .accent-card {
   align-items: center;
   gap: var(--space-2);
   color: var(--cn-fg-muted);
-  border-radius: 999px;
-  background: var(--cn-surface-sunken);
+  border: 1px solid var(--edge-soft);
+  border-radius: var(--cn-radius-chip);
+  background-color: var(--cn-surface-sunken);
   box-shadow: var(--neu-inset-soft);
-  font: var(--cn-type-label-weight) var(--cn-type-label-size)/var(--cn-type-label-leading) var(--sans);
-}
-.stepper > .active,
-.stepper > [aria-current="step"] {
-  color: var(--cn-interactive);
-  background: color-mix(in srgb, var(--cn-interactive) 12%, transparent);
+  font: var(--cn-type-ui-weight) var(--cn-type-label-size)/var(--cn-type-label-leading) var(--sans);
 }
 .stepper > .is-done { color: var(--cn-success); }
 
@@ -678,65 +659,68 @@ a:active > .accent-card {
   display: inline-grid; place-items: center;
   flex: 0 0 auto;
   color: var(--cn-fg-on-accent);
-  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
-  border-radius: var(--cn-radius-control);
+  border: 1px solid transparent;
+  border-radius: var(--cn-radius-chip);
   background-color: var(--cn-fill);
   background-image: var(--cn-fill-ramp);
   background-origin: border-box;
-  box-shadow: var(--shadow-mark);
+  box-shadow: var(--neu-raised-sm);
   font: var(--cn-type-ui-weight) var(--cn-type-label-size)/1 var(--sans);
   font-variant-numeric: tabular-nums;
 }
 
-/* Chip. A static chip is flat. A link or button chip stands on the plate. */
+/* Chip. A static chip is a flat grey fill. A link or button chip is raised
+   on the ground's fill with a mauve label. */
 .chip {
   padding: var(--chip-pad);
   display: inline-flex; align-items: center; gap: var(--space-2);
   color: var(--cn-fg-muted);
   border: 1px solid var(--edge);
-  border-radius: 999px;
-  background: var(--cn-surface-raised);
+  border-radius: var(--cn-radius-chip);
+  background: color-mix(in srgb, var(--surface-0) 70%, var(--base));
   box-shadow: none;
   font: var(--cn-type-label-weight) var(--cn-type-label-size)/var(--cn-type-label-leading) var(--sans);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .chip > svg { width: 14px; height: 14px; flex: 0 0 auto; }
-:is(a, button).chip { text-decoration: none; cursor: pointer; transition: color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast) var(--ease-spring), transform var(--t-fast) var(--ease-spring); }
-:is(a, button).chip:hover { color: var(--cn-fg); border-color: var(--control-edge); }
+:is(a, button).chip {
+  color: var(--cn-interactive);
+  background: var(--cn-surface-raised);
+  box-shadow: var(--neu-raised-soft);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--t-fast), box-shadow var(--t-fast) var(--ease-out);
+}
+:is(a, button).chip:hover { color: var(--cn-interactive-hover); box-shadow: var(--neu-raised-hover); }
+:is(a, button).chip:active { box-shadow: var(--neu-inset); }
 :is(a, button).chip:disabled {
   opacity: var(--disabled-opacity);
   color: var(--cn-fg-muted);
-  border-color: transparent;
-  background: var(--cn-surface-sunken);
   box-shadow: none;
-  transform: none;
   cursor: not-allowed;
 }
 
-/* Status tag: set the color with .cn-tone-*. The border stays transparent
-   so forced colors still draws one. */
+/* Status tag: set the color with .cn-tone-*. */
 .tag {
-  padding: var(--space-1);
+  padding: var(--space-1) var(--space-2);
   display: inline-flex; align-items: center; gap: var(--space-1);
   color: var(--tone);
-  border: 1px solid transparent;
+  border: 1px solid var(--edge-soft);
   border-radius: var(--cn-radius-chip);
   background: var(--tone-wash);
-  box-shadow: var(--neu-inset-soft);
-  font: var(--cn-type-label-weight) var(--cn-type-label-size)/var(--cn-type-label-leading) var(--sans);
+  font: var(--cn-type-ui-weight) var(--cn-type-label-size)/var(--cn-type-label-leading) var(--sans);
 }
 .tag > svg { width: 12px; height: 12px; flex: 0 0 auto; }
 
-/* Inline banner. The tone stays on the glyph, the edge and the tint. */
+/* Inline banner. The tone stays on the glyph and the fill. */
 .banner {
   padding: var(--space-3) var(--space-4);
   display: flex; align-items: center; gap: var(--space-2);
   color: var(--cn-fg-body);
-  border: 1px solid var(--tone-border);
-  border-radius: var(--cn-radius-card);
-  background: var(--tint);
-  box-shadow: var(--neu-inset-soft);
+  border: 1px solid var(--edge-soft);
+  border-radius: var(--cn-radius-control);
+  background: var(--tone-wash);
   font-size: var(--cn-type-ui-size);
   line-height: var(--cn-type-meta-leading);
 }
@@ -750,84 +734,62 @@ a:active > .accent-card {
   align-items: center;
   gap: var(--space-2);
   color: var(--cn-fg-body);
-  font: var(--cn-type-label-weight) var(--cn-type-ui-size)/var(--cn-type-meta-leading) var(--sans);
+  font: var(--cn-type-ui-weight) var(--cn-type-ui-size)/var(--cn-type-meta-leading) var(--sans);
   cursor: pointer;
 }
 .choice:has(:disabled) { color: var(--cn-fg-faint); cursor: not-allowed; }
 :is(.checkbox, .radio, .switch):disabled { opacity: var(--disabled-opacity); }
-:is(.checkbox, .radio):is([aria-invalid="true"], [aria-invalid="true"] *):not(:checked) { border-color: var(--cn-danger); }
-
-.checkbox {
+/* Off is a pale mark on crust, on is solid mauve. Neither needs its shadow to be read. */
+.checkbox, .radio {
   appearance: none;
   margin: 0;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   flex: 0 0 auto;
   position: relative;
   border: 1px solid var(--control-edge);
-  border-radius: var(--cn-radius-chip);
-  background: transparent;
+  background: radial-gradient(circle, var(--control-mark) 0 3px, transparent 3.6px) border-box var(--cn-surface-sunken);
   box-shadow: var(--neu-inset-soft);
   cursor: pointer;
-  transition: background var(--t-fast), box-shadow var(--t-fast) var(--ease-out), border-color var(--t-fast), transform var(--t-fast) var(--ease-out);
 }
-.checkbox:hover:not(:disabled):not(:checked) { border-color: var(--engaged-edge); }
-.checkbox:active:not(:disabled),
-.radio:active:not(:disabled) { transform: translateY(1px); box-shadow: var(--neu-inset); }
+.checkbox { border-radius: var(--cn-radius-check); }
+.radio { display: grid; place-items: center; border-radius: 50%; }
+:is(.checkbox, .radio, .switch):hover:not(:disabled) { --control-mark: var(--cn-fg); }
+:is(.checkbox, .radio):is([aria-invalid="true"], [aria-invalid="true"] *):not(:checked) {
+  --control-mark: var(--cn-danger);
+  background-color: color-mix(in srgb, var(--cn-danger) 20%, var(--cn-surface-sunken));
+}
 .checkbox::after {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--cn-fg-on-accent);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13 4 4 10-10'/%3E%3C/svg%3E") center / 13px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13 4 4 10-10'/%3E%3C/svg%3E") center / 14px no-repeat;
   opacity: 0;
   transform: scale(.4) rotate(-8deg);
   transition: opacity var(--t-fast), transform var(--t-base) var(--ease-spring);
 }
-.checkbox:checked {
+:is(.checkbox, .radio, .switch):checked {
   --cn-fill: var(--cn-interactive);
-  border-color: transparent;
-  background-color: var(--cn-fill);
-  background-image: var(--cn-fill-ramp);
-  background-origin: border-box;
-  box-shadow: var(--neu-inset-soft), var(--cn-gloss-inset);
-}
-.checkbox:checked::after { opacity: 1; transform: none; }
-
-.radio {
-  appearance: none;
-  margin: 0;
-  width: 20px;
-  height: 20px;
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--control-edge);
-  border-radius: 50%;
-  background: transparent;
-  box-shadow: var(--neu-inset-soft);
-  cursor: pointer;
-  transition: box-shadow var(--t-fast) var(--ease-out), border-color var(--t-fast), transform var(--t-fast) var(--ease-out);
-}
-.radio:hover:not(:disabled):not(:checked) { border-color: var(--engaged-edge); }
-/* The radio only gets a dot, so it takes the full carve. The checkbox keeps the soft one. */
-.radio:checked {
-  border-color: color-mix(in srgb, var(--cn-interactive) 50%, var(--surface-1));
-  box-shadow: var(--neu-inset);
+  border-color: var(--cn-fill-edge);
+  background: var(--cn-fill-ramp) border-box var(--cn-fill);
+  box-shadow: var(--neu-inset-fill);
 }
 .radio::after {
   content: "";
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--cn-interactive);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cn-interactive) 12%, transparent);
+  background: var(--cn-fg-on-accent);
   opacity: 0;
   transform: scale(.5);
   transition: opacity var(--t-fast), transform var(--t-fast) var(--ease-out);
 }
-.radio:checked::after { opacity: 1; transform: none; }
+:is(.checkbox, .radio):checked::after { opacity: 1; transform: none; }
 
+/* Switch: one flat square paddle, 3px in on every side, that slides across.
+   It has no shadow. On mauve a dark shadow blends into the dark paddle and
+   makes it look bigger than the off one. */
 .switch {
   appearance: none;
   margin: 0;
@@ -835,48 +797,25 @@ a:active > .accent-card {
   height: 28px;
   flex: 0 0 auto;
   position: relative;
-  border-radius: var(--cn-radius-control);
+  border-radius: var(--cn-radius-chip);
   background: var(--cn-surface-sunken);
-  box-shadow: var(--neu-inset), inset 0 0 0 1px var(--control-edge);
+  box-shadow: inset 0 0 0 1px var(--control-edge), var(--neu-inset);
   cursor: pointer;
-  transition: box-shadow var(--t-base) var(--ease-out);
 }
 .switch::after {
   content: "";
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 21px;
+  width: 22px;
   height: 22px;
-  border: 1px solid var(--control-edge);
-  border-radius: var(--cn-radius-chip);
-  background: var(--cn-surface-raised);
-  box-shadow: var(--neu-raised-soft);
-  transform: perspective(120px) rotateY(16deg);
-  transition: translate var(--t-base) var(--ease-spring), transform var(--t-base) var(--ease-out), background var(--t-base), box-shadow var(--t-base) var(--ease-out), border-color var(--t-base);
+  border-radius: calc(var(--cn-radius-chip) - 3px);
+  background: var(--control-mark);
+  transition: translate var(--t-fast) var(--ease-out), background-color var(--t-fast);
 }
-.switch:checked::after {
-  --cn-fill: var(--cn-interactive);
-  translate: 23px 0;
-  border-color: var(--cn-interactive);
-  background-color: var(--cn-fill);
-  background-image: linear-gradient(var(--cn-fg-on-accent), var(--cn-fg-on-accent)), var(--cn-fill-ramp);
-  background-size: 2px 8px, auto;
-  background-position: center;
-  background-repeat: no-repeat;
-  box-shadow: var(--cn-switch-glow), var(--cn-gloss-inset);
-  transform: perspective(120px) rotateY(-16deg);
-}
-.switch:active:not(:disabled)::after { transform: perspective(120px) rotateY(0deg) scale(.96); }
-.switch:checked:active:not(:disabled)::after {
-  box-shadow: 0 0 12px color-mix(in srgb, var(--cn-interactive) 40%, transparent), var(--cn-gloss-inset);
-}
+.switch:checked::after { translate: 22px 0; background: var(--cn-fg-on-accent); }
 
-.checkbox:disabled, .radio:disabled, .switch:disabled { cursor: not-allowed; }
-/* A disabled switch lies flat, so it never reads as off. */
-.switch:disabled::after { transform: none; box-shadow: none; border-color: var(--edge); }
-.switch:disabled { background: transparent; box-shadow: var(--neu-inset-soft), inset 0 0 0 1px var(--edge); }
-:is(.checkbox, .radio):disabled { border-color: var(--edge); }
+:is(.checkbox, .radio, .switch):disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
 
 /* ── Accordion: a disclosure row ────────────────────────────────────────────
    Use details, or a label holding a hidden checkbox or radio.             */
@@ -884,11 +823,11 @@ a:active > .accent-card {
   border-bottom: 1px solid var(--edge-soft);
   transition: box-shadow var(--t-base) var(--ease-out), border-color var(--t-base), border-radius var(--t-base);
 }
-/* Open is the open carve. The engaged wash would dim the fold's body text. */
+/* Open is a crust carve, the same as a well. */
 .accordion:is(:has(> label > input:checked), [data-open], [open]) {
   border-radius: var(--cn-radius-card);
   border-bottom-color: transparent;
-  background: color-mix(in srgb, var(--cn-interactive) 4%, transparent);
+  background: var(--cn-surface-sunken);
   box-shadow: var(--neu-inset);
 }
 .accordion:is(:has(> label > input:checked), [data-open], [open]) > :is(label, summary) { color: var(--cn-interactive); }
@@ -911,7 +850,7 @@ a:active > .accent-card {
   width: 15px;
   height: 15px;
   flex: 0 0 auto;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237f849c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'%3E%3C/path%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cba6f7' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'%3E%3C/path%3E%3C/svg%3E") center / contain no-repeat;
   transition: transform var(--t-base) var(--ease-out);
 }
 .accordion:is(:has(> label > input:checked), [data-open], [open]) > :is(label, summary)::after { transform: rotate(180deg); }
@@ -969,7 +908,7 @@ details.accordion::details-content { transition: content-visibility var(--t-slow
   width: 16px;
   height: 16px;
   flex: 0 0 auto;
-  border: 2px solid var(--edge);
+  border: 2px solid var(--surface-2);
   border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin .8s linear infinite;
@@ -985,17 +924,17 @@ details.accordion::details-content { transition: content-visibility var(--t-slow
   place-items: center;
   overflow: hidden;
   color: var(--accent);
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--surface-0));
+  border: 1px solid var(--edge);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 12%, var(--mantle));
-  box-shadow: var(--neu-raised-soft);
+  background: color-mix(in srgb, var(--accent) 20%, var(--base));
+  box-shadow: var(--neu-raised-sm);
   font: var(--cn-type-ui-weight) var(--cn-type-label-size)/1 var(--sans);
   user-select: none;
 }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .avatar-stack { display: inline-flex; }
 /* Set --ring-ground to the surface behind the stack. */
-.avatar-stack .avatar { box-shadow: var(--neu-raised-soft), 0 0 0 2px var(--ring-ground, var(--base)); }
+.avatar-stack .avatar { box-shadow: var(--neu-raised-sm), 0 0 0 2px var(--ring-ground, var(--base)); }
 .avatar-stack .avatar + .avatar { margin-inline-start: calc(-1 * var(--space-2)); }
 
 /* ── Code block: a carved snippet well ──────────────────────────────────── */
@@ -1077,7 +1016,9 @@ details.accordion::details-content { transition: content-visibility var(--t-slow
 .command.is-copied .copy-glyph { display: none; }
 .command.is-copied .done-glyph { display: block; }
 
-/* ── Accent cards keyed by --accent ─────────────────────────────────────── */
+/* ── Accent cards keyed by --accent ─────────────────────────────────────────
+   The one hard plate. Hover lifts the card 1px. Held, it half-slides onto
+   the plate, which shrinks to meet it.                                     */
 
 .accent-card {
   --plate: color-mix(in srgb, var(--accent) 70%, var(--surface-0));
@@ -1086,15 +1027,18 @@ details.accordion::details-content { transition: content-visibility var(--t-slow
   border: 1px solid var(--edge);
   border-radius: var(--cn-radius-card);
   background: var(--cn-surface-raised);
+  box-shadow: var(--cn-plate);
   transition: transform var(--t-fast) var(--ease-spring), box-shadow var(--t-fast) var(--ease-spring);
 }
-/* Controls inside the card reset --plate and rest on their own. */
-:where(.accent-card > *) { --plate: initial; }
 .accent-card .stat.is-lg strong { color: var(--cn-fg); }
 /* The link wrapper takes the card's radius so its focus ring traces the card. */
 a:has(> .accent-card) { border-radius: var(--cn-radius-card); color: inherit; text-decoration: none; }
-a:hover:not(:active) > .accent-card {
-  box-shadow: var(--cn-plate-hover), var(--hard-extra);
+a:hover > .accent-card { transform: translate(-1px, -1px); box-shadow: var(--cn-plate-hover); }
+a:active > .accent-card {
+  transform: translate(calc(var(--hard-offset) / 2), calc(var(--hard-offset) / 2));
+  box-shadow: var(--cn-plate-half);
+  transition-timing-function: var(--ease-out);
+  transition-duration: var(--t-press);
 }
 
 /* ── Data display ───────────────────────────────────────────────────────── */
@@ -1105,11 +1049,6 @@ a:hover:not(:active) > .accent-card {
 .stat > span {
   color: var(--cn-fg-muted);
   font: var(--cn-type-label-weight) var(--cn-type-label-size)/var(--cn-type-label-leading) var(--sans);
-}
-.stat:not(.is-inline) > span {
-  font: var(--cn-type-micro-weight) var(--cn-type-micro-size)/var(--cn-type-micro-leading) var(--sans);
-  letter-spacing: var(--cn-type-micro-tracking);
-  text-transform: uppercase;
 }
 /* Write the note as a bare p. A .cn-meta on it would drop it to 400. */
 .stat > p {
@@ -1141,7 +1080,7 @@ a:hover:not(:active) > .accent-card {
 
 /* Progress. Re-key the fill per instance with --progress-fill. */
 .progress-track {
-  height: 7px;
+  height: 12px;
   border-radius: 999px;
   background: var(--crust);
   box-shadow: var(--neu-inset-soft);
@@ -1153,7 +1092,7 @@ a:hover:not(:active) > .accent-card {
   background: var(--progress-fill, var(--cn-fill));
   transition: width calc(var(--t-slow) * 2) var(--ease-out);
 }
-.progress-track.is-lg { height: 12px; }
+.progress-track.is-lg { height: 16px; }
 /* Without relative color the ramp is invalid, so the flat fill stays. */
 @supports (color: oklch(from red l c h)) {
   .progress-track span { background: var(--progress-fill, var(--cn-fill-ramp)); }
@@ -1167,14 +1106,13 @@ a:hover:not(:active) > .accent-card {
   padding: var(--cell-pad);
   color: var(--cn-fg-muted);
   border-bottom: 1px solid var(--edge);
-  background: color-mix(in srgb, var(--crust) 50%, transparent);
   text-align: start;
-  font: var(--cn-type-label-weight) var(--cell-font-size)/var(--cn-type-label-leading) var(--sans);
+  font: var(--cn-type-ui-weight) var(--cell-font-size)/var(--cn-type-label-leading) var(--sans);
 }
 .data-table td {
   padding: var(--cell-pad);
   color: var(--cn-fg-body);
-  border-bottom: 1px solid var(--surface-0);
+  border-bottom: 1px solid var(--edge-soft);
   font: var(--cn-type-body-weight) var(--cell-font-size) var(--sans);
   font-variant-numeric: tabular-nums;
 }
@@ -1217,32 +1155,23 @@ a:hover:not(:active) > .accent-card {
 .data-table th:is([aria-sort="ascending"], [aria-sort="descending"]) > button::after { opacity: 1; }
 .data-table th[aria-sort="ascending"] > button::after { transform: rotate(180deg); }
 
-/* Sticky header. The rule is an inset shadow, because a collapsed border
-   scrolls away with the body. */
+/* Sticky header. A short cast parts it from the rows that slide under it. */
 .data-table.is-sticky-head th {
   position: sticky;
   top: 0;
   z-index: 1;
   border-bottom: 0;
-  box-shadow: inset 0 -1px var(--edge);
+  background: var(--cn-surface-raised);
+  box-shadow: 0 8px 12px -6px var(--neu-dark);
 }
 /* Focus not obscured (WCAG 2.4.11): rows stop clear of the pinned head. */
 .data-table.is-sticky-head tbody :is(tr, a, button, input, select, textarea, summary, [tabindex]) {
   scroll-margin-top: calc(var(--control-h) + var(--space-1));
 }
 
-/* The row press: a dark top edge drawn as a gradient on every cell. The
-   edge color is registered so it fades in with the fill. */
-@property --press-top    { syntax: "<color>"; inherits: false; initial-value: transparent; }
-.data-table td, .ranked-row {
-  background-image: linear-gradient(180deg, var(--press-top, transparent), transparent 5px);
-  transition: color var(--t-fast), background-color var(--t-fast), --press-top var(--t-fast) var(--ease-out);
-}
-.data-table tbody tr:hover td, .ranked-row:hover {
-  --press-top: rgb(17 17 27 / .5);
-  color: var(--cn-fg);
-  background-color: color-mix(in srgb, var(--cn-interactive) 16%, var(--base));
-}
+/* Rows answer the pointer with a mauve wash. */
+.data-table td, .ranked-row { transition: color var(--t-fast), background-color var(--t-fast); }
+.data-table tbody tr:hover td, .ranked-row:hover { color: var(--cn-fg); background-color: var(--wash); }
 
 .ranked-row {
   display: flex;
@@ -1250,7 +1179,7 @@ a:hover:not(:active) > .accent-card {
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   color: var(--cn-fg-body);
-  border-bottom: 1px solid var(--surface-0);
+  border-bottom: 1px solid var(--edge-soft);
   font: var(--cn-type-label-weight) var(--cn-type-ui-size) var(--sans);
   font-variant-numeric: tabular-nums;
 }
@@ -1282,7 +1211,7 @@ a:hover:not(:active) > .accent-card {
   width: 10px;
   height: 10px;
   flex: 0 0 auto;
-  border-radius: var(--cn-radius-chip);
+  border-radius: 3px;
   background: var(--series, var(--tone));
 }
 
@@ -1465,7 +1394,7 @@ dialog:is(.modal, .drawer)[open]::backdrop { opacity: 1; }
   padding: var(--space-3) 0;
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
   color: var(--cn-fg-muted);
-  border-top: 1px solid var(--surface-0);
+  border-top: 1px solid var(--edge-soft);
 }
 .page-footer > span { font: var(--cn-type-ui-weight) var(--cn-type-label-size) var(--sans); }
 .page-footer p { margin: 0; font: var(--cn-type-meta-weight) var(--cn-type-meta-size) var(--sans); }
@@ -1474,13 +1403,10 @@ dialog:is(.modal, .drawer)[open]::backdrop { opacity: 1; }
    Three breakpoints, always these three. Each one removes decoration; none
    removes content.                                                          */
 
-/* 1060: drop ornament: the tilted card flattens. */
+/* 1060: drop ornament: the tilted card lies level. */
 @media (max-width: 1060px) {
   .topbar { grid-template-columns: 1fr auto; }
-  .panel.is-tilted {
-    transform: none;
-    box-shadow: var(--neu-raised);
-  }
+  .panel.is-tilted { transform: none; }
 }
 /* More contrast: rotated text renders soft, so the tilt stands upright. */
 @media (prefers-contrast: more) {
@@ -1509,9 +1435,8 @@ dialog:is(.modal, .drawer)[open]::backdrop { opacity: 1; }
   .data-table:is(:not(.table-scroll > *), :has(td[data-label])) :is(tbody, tr, td) { display: block; }
   .data-table:is(:not(.table-scroll > *), :has(td[data-label])) tr {
     padding: var(--cell-pad);
-    border-bottom: 1px solid var(--surface-0);
-    background-image: linear-gradient(180deg, var(--press-top, transparent), transparent 5px);
-    transition: background-color var(--t-fast), --press-top var(--t-fast) var(--ease-out);
+    border-bottom: 1px solid var(--edge-soft);
+    transition: background-color var(--t-fast);
   }
   .data-table:is(:not(.table-scroll > *), :has(td[data-label])) tbody tr:last-child { border-bottom: 0; }
   .data-table:is(:not(.table-scroll > *), :has(td[data-label])) td {
@@ -1522,10 +1447,7 @@ dialog:is(.modal, .drawer)[open]::backdrop { opacity: 1; }
     background: none;
   }
   .data-table:is(:not(.table-scroll > *), :has(td[data-label])) tbody tr:hover td { background: none; }
-  .data-table:is(:not(.table-scroll > *), :has(td[data-label])) tbody tr:hover {
-    --press-top: rgb(17 17 27 / .5);
-    background-color: color-mix(in srgb, var(--cn-interactive) 16%, var(--base));
-  }
+  .data-table:is(:not(.table-scroll > *), :has(td[data-label])) tbody tr:hover { background-color: var(--wash); }
   .data-table:is(:not(.table-scroll > *), :has(td[data-label])) td[data-label] {
     --label-w: 7.5rem;
     display: flow-root;
@@ -1566,18 +1488,16 @@ dialog:is(.modal, .drawer)[open]::backdrop { opacity: 1; }
 
 /* Touch screens keep :hover after a tap, so only the press runs there. */
 @media (hover: none) {
-  :is(.btn-primary, .btn-secondary, .segmented > *):hover:not(:active, .active, [aria-pressed="true"], [aria-checked="true"]),
-  :is(a, button).chip:hover:not(:active),
-  a:hover:not(:active) > .accent-card { transform: none; }
-  a:hover:not(:active) > .accent-card,
-  .btn-secondary:hover:not(:active) { box-shadow: var(--cn-plate), var(--hard-extra); }
+  :is(.btn-primary, .btn-secondary, .segmented > *):hover:not(:active, :disabled, .active, [aria-disabled="true"], [aria-pressed="true"], [aria-checked="true"]),
+  :is(a, button).chip:hover:not(:active, :disabled) { box-shadow: var(--neu-raised-soft); }
+  a:hover:not(:active) > .accent-card { transform: none; box-shadow: var(--cn-plate); }
 }
 
 /* ── Slider: a range input ──────────────────────────────────────────────────
    Firefox fills the track natively. Elsewhere the consumer keeps --value
    in step with the input.                                                  */
 .slider {
-  --slider-track: 7px;
+  --slider-track: 8px;
   --slider-thumb: 20px;
   width: 100%;
   height: 24px;
@@ -1592,30 +1512,30 @@ dialog:is(.modal, .drawer)[open]::backdrop { opacity: 1; }
   background: linear-gradient(90deg, var(--cn-interactive) var(--value, 0%), var(--crust) 0);
   box-shadow: var(--neu-inset-soft);
 }
-.slider::-moz-range-track { height: 7px; border-radius: 999px; background: var(--crust); box-shadow: var(--neu-inset-soft); }
-.slider::-moz-range-progress { height: 7px; border-radius: 999px; background: var(--cn-interactive); }
+.slider::-moz-range-track { height: 8px; border-radius: 999px; background: var(--crust); box-shadow: var(--neu-inset-soft); }
+.slider::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--cn-interactive); }
 .slider::-webkit-slider-thumb {
   width: 20px;
   height: 20px;
   margin-top: calc((var(--slider-track) - var(--slider-thumb)) / 2);
   appearance: none;
-  border: 1px solid var(--control-edge);
+  border: 0;
   border-radius: 50%;
-  background: var(--cn-surface-raised);
-  box-shadow: var(--neu-raised-soft), var(--cn-lit-edge);
-  transition: border-color var(--t-fast), scale var(--t-fast) var(--ease-spring);
+  background: var(--cn-interactive);
+  box-shadow: var(--neu-raised-sm);
+  transition: scale var(--t-fast) var(--ease-spring);
 }
 .slider::-moz-range-thumb {
   width: 20px;
   height: 20px;
-  border: 1px solid var(--control-edge);
+  border: 0;
   border-radius: 50%;
-  background: var(--cn-surface-raised);
-  box-shadow: var(--neu-raised-soft), var(--cn-lit-edge);
-  transition: border-color var(--t-fast), scale var(--t-fast) var(--ease-spring);
+  background: var(--cn-interactive);
+  box-shadow: var(--neu-raised-sm);
+  transition: scale var(--t-fast) var(--ease-spring);
 }
-.slider:hover::-webkit-slider-thumb { border-color: var(--engaged-edge); }
-.slider:hover::-moz-range-thumb { border-color: var(--engaged-edge); }
+.slider:hover:not(:disabled)::-webkit-slider-thumb { background: var(--cn-interactive-hover); }
+.slider:hover:not(:disabled)::-moz-range-thumb { background: var(--cn-interactive-hover); }
 .slider:active::-webkit-slider-thumb { scale: .92; transition-timing-function: var(--ease-out); transition-duration: var(--t-press); }
 .slider:active::-moz-range-thumb { scale: .92; transition-timing-function: var(--ease-out); transition-duration: var(--t-press); }
 .slider:disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }

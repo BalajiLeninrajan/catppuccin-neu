@@ -104,7 +104,7 @@ export default function TypographyPage() {
       </p>
 
       <Demo title="cn-code" classes="cn-code">
-        <code class="cn-code">pnpm add github:BalajiLeninrajan/catppuccin-neu#v2.0.1</code>
+        <code class="cn-code">pnpm add github:BalajiLeninrajan/catppuccin-neu#v3.0.0</code>
       </Demo>
 
       <Demo title="cn-code-inline" classes="cn-code-inline">
@@ -136,7 +136,7 @@ export default function TypographyPage() {
           { name: ".cn-lede", values: "400 · 18px / 1.6", notes: "Intro paragraph, at most 68ch wide." },
           { name: ".cn-copy", values: "400 · 16px / 1.6", notes: "Body prose. 15px at compact density." },
           { name: ".cn-ui", values: "600 · 14px / 1.25", notes: "Control text outside a recipe." },
-          { name: ".cn-label", values: "500 · 14px / 1.25", notes: "Field and section labels, in sentence case." },
+          { name: ".cn-label", values: "600 · 14px / 1.25", notes: "Field and section labels, in sentence case." },
           { name: ".cn-microlabel", values: "500 · 12px / 1.25 · uppercase", notes: "A fact's label. The only uppercase role." },
           { name: ".cn-value", values: "600 · 24px · tabular", notes: "Stat numbers." },
           { name: ".cn-value-lg", values: "600 · 26 to 36px · tabular", notes: "A large stat in --accent. Text-colored inside an accent card." },

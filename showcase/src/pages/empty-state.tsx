@@ -20,7 +20,7 @@ export default function EmptyStatePage() {
         </div>
       </Demo>
 
-      <Demo title="With a dashed action" classes="empty-state">
+      <Demo title="With a slot action" classes="empty-state">
         <div class="empty-state">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="9" cy="8" r="3.5" />
@@ -28,12 +28,12 @@ export default function EmptyStatePage() {
           </svg>
           <strong>No teammates in this workspace</strong>
           <span>Invite people to start assigning work and sharing dashboards.</span>
-          <button type="button" class="btn btn-ghost is-dashed">+ Invite a teammate</button>
+          <button type="button" class="btn btn-ghost is-slot">+ Invite a teammate</button>
         </div>
       </Demo>
 
       <p class="cn-copy">
-        Use <code class="cn-code-inline">.btn-secondary</code> for the ordinary create step and <code class="cn-code-inline">.btn-ghost.is-dashed</code> when the action is an open slot. Keep <code class="cn-code-inline">.btn-primary</code> for an empty state that is the page's one job.
+        Use <code class="cn-code-inline">.btn-secondary</code> for the ordinary create step and <code class="cn-code-inline">.btn-ghost.is-slot</code> when the action is an open slot. Keep <code class="cn-code-inline">.btn-primary</code> for an empty state that is the page's one job.
       </p>
 
       <Props

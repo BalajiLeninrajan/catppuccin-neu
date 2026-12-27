@@ -103,7 +103,7 @@ export default function MotionPage() {
         rows={[
           { name: "--ease-out", values: "cubic-bezier(.16, 1, .3, 1)", notes: "Arriving, and answering the pointer." },
           { name: "--ease-in", values: "cubic-bezier(.7, 0, .84, 0)", notes: "Leaving." },
-          { name: "--ease-spring", values: "one 8% overshoot", notes: "Returning: a released press, the checkbox tick, the switch." },
+          { name: "--ease-spring", values: "one 8% overshoot", notes: "Returning: a released accent card, the checkbox tick." },
           { name: "--t-press", values: ".08s", notes: "A press going down." },
           { name: "--t-exit", values: ".14s", notes: "An overlay leaving." },
           { name: "--t-fast", values: ".16s", notes: "Controls, tooltips, table rows, links." },

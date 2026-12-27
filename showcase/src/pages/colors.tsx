@@ -4,15 +4,15 @@ import { TONE_GLYPH, NEEDS_GLYPH } from "../lib/glyphs";
 /* The full Mocha set: token name, hex, the job it does here. */
 const GROUNDS = [
   { name: "crust", hex: "#11111b", note: "Wells, scrims, the progress track, text on accent fills." },
-  { name: "mantle", hex: "#181825", note: "The page." },
-  { name: "base", hex: "#1e1e2e", note: "Panels and plated controls, one step above the page." },
+  { name: "mantle", hex: "#181825", note: "A quiet recess, such as a sidebar." },
+  { name: "base", hex: "#1e1e2e", note: "The page, and every panel and control raised from it." },
   { name: "surface-0", hex: "#313244", note: "Row separators. Mixed into base for overlays." },
-  { name: "surface-1", hex: "#45475a", note: "Inner separators, the hover wash, dashed open slots." },
-  { name: "surface-2", hex: "#585b70", note: "Hairlines and scrollbar thumbs." },
+  { name: "surface-1", hex: "#45475a", note: "The hover wash." },
+  { name: "surface-2", hex: "#585b70", note: "Spinner tracks, scrollbar thumbs and, under prefers-contrast: more, separators." },
 ];
 
 const NEUTRAL_TEXT = [
-  { name: "overlay-0", hex: "#6c7086", note: "Hairlines under prefers-contrast: more. Not for text." },
+  { name: "overlay-0", hex: "#6c7086", note: "Not used by a recipe. Not for text." },
   { name: "overlay-1", hex: "#7f849c", note: "Control edges, disabled text, decorative icons." },
   { name: "overlay-2", hex: "#9399b2", note: "Placeholders. The faintest readable text." },
   { name: "subtext-0", hex: "#a6adc8", note: "Meta, help and table heads." },
@@ -198,8 +198,8 @@ export default function ColorsPage() {
         ))}
       </Demo>
 
-      <Demo title="Edges" classes="cn-edge / cn-edge-soft / cn-edge-dashed" row>
-        {["edge", "edge-soft", "edge-dashed"].map((cls) => (
+      <Demo title="Edges" classes="cn-edge / cn-edge-soft" row>
+        {["edge", "edge-soft"].map((cls) => (
           <span key={cls} class={`cn-${cls} cn-r-control cn-px-12 cn-py-8`}>
             <code class="cn-code-meta">cn-{cls}</code>
           </span>
@@ -224,10 +224,9 @@ export default function ColorsPage() {
           { name: ".cn-tone-{danger,warning,success,info}", notes: "Sets --tone from a status role." },
           { name: ".cn-tone-{red,green,peach,yellow,blue,mauve}", notes: "Sets --tone from a hue." },
           { name: ".cn-tint", notes: "The tone at 4% as a fill. Pair with .cn-tone-*." },
-          { name: ".cn-bg-base / .cn-bg-mantle / .cn-bg-well", notes: "The panel fill, the page and the well fill." },
-          { name: ".cn-edge", notes: "The hairline of panels, chips and controls." },
-          { name: ".cn-edge-soft", notes: "Inner separators." },
-          { name: ".cn-edge-dashed", notes: "An open slot. The only meaning of dashed." },
+          { name: ".cn-bg-base / .cn-bg-mantle / .cn-bg-well", notes: "The page and panel fill, a recess and the well fill." },
+          { name: ".cn-edge", notes: "A 1px edge that stays clear until prefers-contrast: more or forced colors." },
+          { name: ".cn-edge-soft", notes: "The same for inner separators, one stop quieter." },
         ]}
       />
     </Doc>

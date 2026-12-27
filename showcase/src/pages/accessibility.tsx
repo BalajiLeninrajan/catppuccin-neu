@@ -35,14 +35,14 @@ export default function AccessibilityPage() {
         title="What the CSS does"
         rows={[
           { name: "Focus", notes: "Every focusable element draws a 2px ring in the text color, 3px off its edge. No recipe removes it." },
-          { name: "Contrast", notes: "Body text holds 7:1 and every readable role 4.5:1 on the page, a panel and an overlay. Colors lists the ratios." },
+          { name: "Contrast", notes: "Body text holds 7:1 and every readable role 4.5:1 on the page, a panel and an overlay. A chosen control, and the mark in an off one, hold 3:1 with no help from a shadow. Colors lists the ratios. The edge of a panel or a field is a shadow, which is under 3:1." },
           { name: "Links", notes: "A link in prose is underlined, so color is not its only mark." },
-          { name: "prefers-contrast: more", notes: "Text moves one stop lighter, hairlines and field rings close to 3:1, grain goes off and the tilted panel stands upright." },
-          { name: "prefers-reduced-motion: reduce", notes: "Presses, slides and the page entrance land at once. Overlays fade in place and the spinner keeps a slow turn." },
+          { name: "prefers-contrast: more", notes: "Every panel, field and control draws an edge at 3:1 or more, text moves lighter, grain goes off and the tilted panel stands upright." },
+          { name: "prefers-reduced-motion: reduce", notes: "Presses, the switch and the page entrance land at once. Overlays fade in place and the spinner keeps a slow turn." },
           { name: "prefers-reduced-transparency: reduce", notes: "The topbar goes opaque and the scrim stops blurring." },
-          { name: "forced-colors: active", notes: "Focus draws in Highlight. Fields, wells and controls draw a CanvasText edge, and engaged states a Highlight rim." },
+          { name: "forced-colors: active", notes: "Focus draws in Highlight. Fields, wells and controls draw a CanvasText edge, and chosen states a Highlight rim." },
           { name: "pointer: coarse", notes: "Every control is at least 44px tall, at either density." },
-          { name: "hover: none", notes: "Hover lifts are off, so a tap does not leave a control stuck in its hover." },
+          { name: "hover: none", notes: "Hover shadows are off, so a tap does not leave a control stuck in its hover." },
           { name: "Type", notes: "Sizes and control heights are rem, so the browser font size scales them." },
           { name: "Reflow", notes: "The layout folds at 1060, 760 and 520px and holds down to 320px." },
         ]}

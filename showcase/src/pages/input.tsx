@@ -34,7 +34,7 @@ export default function InputPage() {
   return (
     <Doc
       title="Input & field"
-      lede="Text inputs, selects and textareas are wells carved into whatever they sit on."
+      lede="Text inputs, selects and textareas are crust wells carved into whatever they sit on."
     >
       <Demo title="Field" classes="field">
         <div class="sc-grid">
@@ -156,8 +156,8 @@ export default function InputPage() {
           { name: ".field", values: "wrapper around a label and a control", notes: "Styles the label, the control and a small under it." },
           { name: ".input", values: "on a bare control", notes: "The same well with no label column." },
           { name: ".input-icon", values: "wrapper around an svg and an input", notes: "A leading 18px icon." },
-          { name: "[aria-invalid=\"true\"]", values: "on the control", notes: "A red ring and wash. The small leads with a glyph." },
-          { name: "[readonly]", values: "on an input or textarea", notes: "No carve, a rule underneath. Still takes focus." },
+          { name: "[aria-invalid=\"true\"]", values: "on the control", notes: "A red fill, with a glyph in the field and before the small." },
+          { name: "[readonly]", values: "on an input or textarea", notes: "No carve and no fill. Still takes focus." },
           { name: ":disabled", values: "on the control", notes: "A shallow carve and dimmed text." },
           { name: ".field small", values: "helper or message line", notes: "Link it with aria-describedby." },
           { name: "--control-h", values: "length", default: "46px", notes: "28px under data-density=\"compact\"." },

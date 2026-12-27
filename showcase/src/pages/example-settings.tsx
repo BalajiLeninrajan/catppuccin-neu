@@ -25,7 +25,7 @@ export default function SettingsExample() {
         <p class="cn-meta cn-m-0">Last saved Sep 24 by Nadia Rahman</p>
       </header>
 
-      <form class="cn-stack cn-gap-24" onSubmit={noNav} noValidate>
+      <form class="cn-stack cn-gap-32" onSubmit={noNav} noValidate>
         <section class="panel" aria-labelledby="set-workspace">
           <div class="panel-header">
             <h2 id="set-workspace">Workspace</h2>

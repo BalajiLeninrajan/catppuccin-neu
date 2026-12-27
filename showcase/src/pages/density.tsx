@@ -110,7 +110,7 @@ export default function DensityPage() {
           { name: "--accent", values: "a color stored on the record", default: "mauve", notes: "The color of one item: accent cards, marks, avatars, large values, the progress fill." },
           { name: "--tone", values: "set by .cn-tone-*", default: "blue", notes: "The status tint of a tag, a banner or .cn-tint." },
           { name: "--series", values: "any color", default: "--accent", notes: "The swatch of a .legend-item." },
-          { name: "--hard-offset", values: "length", default: "4px", notes: "The plate's distance. 2px at compact density." },
+          { name: "--hard-offset", values: "length", default: "4px", notes: "The depth of an accent card's plate. 2px at compact density." },
           { name: "--page-width", values: "length", default: "1440px", notes: "The width of the page column and the footer." },
           { name: "--page-gutter", default: "12 to 32px", notes: "The inline gutter of the page column, the footer and the topbar." },
           { name: "--page-pad", default: "24 to 48px", notes: "The block padding of the page column." },

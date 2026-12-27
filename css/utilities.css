@@ -7,34 +7,20 @@
 .cn-raised      { box-shadow: var(--neu-raised); }
 .cn-raised-soft { box-shadow: var(--neu-raised-soft); }
 .cn-inset       { box-shadow: var(--neu-inset); }
-.cn-hard        { box-shadow: var(--cn-plate), var(--cn-lit-edge); }
 
 /* ── Interaction ────────────────────────────────────────────────────────── */
 
-.cn-pressable,
-.cn-pressable-slide {
-  transition: transform var(--t-fast) var(--ease-spring), background var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast) var(--ease-spring);
-}
-/* Down is crisp on the fast-out; up comes back on the spring. */
-.cn-pressable:active:not(:disabled, [aria-disabled="true"]),
-.cn-pressable-slide:active:not(:disabled, [aria-disabled="true"]) { transition-timing-function: var(--ease-out); transition-duration: var(--t-press); }
-
-.cn-pressable:hover:not(:disabled, [aria-disabled="true"])  { transform: translateY(-1px); }
-.cn-pressable:active:not(:disabled, [aria-disabled="true"]) { transform: translateY(1px); box-shadow: var(--neu-inset-soft); }
-
-/* The half-slide, only combined with .cn-hard. */
-.cn-pressable-slide:hover:not(:disabled, [aria-disabled="true"])  { transform: translate(-1px, -1px); }
-.cn-pressable-slide:active:not(:disabled, [aria-disabled="true"]) { transform: translate(calc(var(--hard-offset) / 2), calc(var(--hard-offset) / 2)); box-shadow: var(--cn-plate-half), var(--cn-lit-edge); }
+.cn-pressable { transition: background var(--t-fast), box-shadow var(--t-fast) var(--ease-out); }
+.cn-pressable:hover:not(:disabled, [aria-disabled="true"])  { box-shadow: var(--neu-raised-hover); }
 /* A touch screen keeps :hover after a tap, so only the press runs there. */
-@media (hover: none) {
-  .cn-pressable:hover:not(:active), .cn-pressable-slide:hover:not(:active) { transform: none; }
-}
+@media (hover: none) { .cn-pressable:hover:not(:active) { box-shadow: var(--neu-raised-soft); } }
+.cn-pressable:active:not(:disabled, [aria-disabled="true"]) { box-shadow: var(--neu-inset); transition-duration: var(--t-press); }
 
 /* ── Type roles ─────────────────────────────────────────────────────────────
    Pick by role. Only the microlabel is uppercase.                          */
 
 .cn-label {
-  font: var(--cn-type-label-weight) var(--cn-type-label-size)/var(--cn-type-label-leading) var(--sans);
+  font: var(--cn-type-ui-weight) var(--cn-type-label-size)/var(--cn-type-label-leading) var(--sans);
   letter-spacing: 0;
   color: var(--cn-fg-body);
 }
@@ -150,18 +136,19 @@
 .cn-tone-blue   { --tone: var(--blue); }
 .cn-tone-mauve  { --tone: var(--mauve); }
 
-/* ── Borders ────────────────────────────────────────────────────────────── */
+/* ── Borders ────────────────────────────────────────────────────────────────
+   Transparent until prefers-contrast: more or forced colors asks for edges. */
 
 .cn-edge        { border: 1px solid var(--edge); }
 .cn-edge-soft   { border: 1px solid var(--edge-soft); }
-.cn-edge-dashed { border: 1px dashed var(--surface-1); }
 
-/* The engaged state. Declared after the edge utilities so its rim wins. */
+/* The chosen state: solid mauve, pressed in, dark text. */
 .cn-engaged {
-  transform: translateY(1px);
-  box-shadow: var(--neu-inset);
-  border-color: var(--engaged-edge);
-  background: var(--wash);
+  --cn-fill: var(--cn-interactive);
+  color: var(--cn-fg-on-accent);
+  border-color: var(--cn-fill-edge);
+  background: var(--cn-fill-ramp) border-box var(--cn-fill);
+  box-shadow: var(--neu-inset-fill);
 }
 
 /* ── Radii: role-named, read from the --cn-radius-* tokens ─────────────── */
@@ -256,7 +243,7 @@
 .cn-mb-24 { margin-bottom: var(--space-5); }
 .cn-mb-32 { margin-bottom: var(--space-6); }
 
-.cn-divide > * + * { border-top: 1px solid var(--surface-0); }
+.cn-divide > * + * { border-top: 1px solid var(--edge-soft); }
 /* Zero specificity, so a spacing utility on the same list still applies. */
 .cn-list-none { list-style: none; }
 :where(.cn-list-none) { margin: 0; padding: 0; }

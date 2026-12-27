@@ -5,9 +5,9 @@ const LAYER_CODE = `@layer cn.tokens, cn.recipes, cn.utilities;
 @import "./recipes.css" layer(cn.recipes);
 @import "./utilities.css" layer(cn.utilities);`;
 
-const CDN_CODE = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/BalajiLeninrajan/catppuccin-neu@v2.0.1/css/index.css">`;
+const CDN_CODE = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/BalajiLeninrajan/catppuccin-neu@v3.0.0/css/index.css">`;
 
-const INSTALL_CODE = `pnpm add github:BalajiLeninrajan/catppuccin-neu#v2.0.1`;
+const INSTALL_CODE = `pnpm add github:BalajiLeninrajan/catppuccin-neu#v3.0.0`;
 
 const IMPORT_CODE = `/* your entry stylesheet */
 @import "catppuccin-neu/css/index.css";`;
@@ -20,7 +20,7 @@ export default function IntroductionPage() {
   return (
     <Doc
       title="Introduction"
-      lede="catppuccin-neu is a dark-only design system in plain CSS: Catppuccin Mocha color, a mauve primary, hard plates under everything you can click, carved fields and one tilted panel per view."
+      lede="catppuccin-neu is a dark-only design system in plain CSS: Catppuccin Mocha color, a mauve primary, soft shadows instead of outlines, carved fields and one tilted panel per view."
     >
       <Demo title="First look" row classes="btn btn-primary">
         <button type="button" class="btn btn-primary">New invoice</button>
@@ -30,9 +30,10 @@ export default function IntroductionPage() {
       </Demo>
 
       <p class="cn-copy">
-        The page is mantle and panels sit one fill step above it on base. The
-        light comes from the top left, so every shadow falls down and to the
-        right.
+        The page and its panels share one fill, and only a shadow lifts a
+        panel off it. The light comes from the top left, so every shadow falls
+        down and to the right. Shadows fade on a dim screen, so solid mauve
+        marks what is chosen and a mauve label marks what you can press.
       </p>
 
       <section>

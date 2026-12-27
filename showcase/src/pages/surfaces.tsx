@@ -1,11 +1,11 @@
 import { Doc, Demo, Props, CodeBlock } from "../lib/doc";
 
-/* The four fills, from the page up and then down into the well. */
+/* The fills, from the page up and then down into the well. */
 const LADDER = [
-  { token: "--cn-surface-page", mix: "mantle", use: "The page, the app shell, the topbar." },
-  { token: "--cn-surface-raised", mix: "base", use: "Panels, buttons, chips, accent cards." },
+  { token: "--cn-surface-page", mix: "base", use: "The page, the app shell, the topbar." },
+  { token: "--cn-surface-raised", mix: "base", use: "Panels, buttons, accent cards. The same fill as the page." },
   { token: "--cn-surface-overlay", mix: "surface-0 90% into base", use: "Toasts, tooltips, the select list. Dialogs and drawers take the raised fill." },
-  { token: "--cn-surface-sunken", mix: "crust", use: "Wells, code wells, stepper pills." },
+  { token: "--cn-surface-sunken", mix: "crust", use: "Wells, fields, off controls, steps to come." },
 ];
 
 const ACTIVITY = [
@@ -23,13 +23,13 @@ export default function SurfacesPage() {
   return (
     <Doc
       title="Surfaces"
-      lede="The raised panel lifts content off the mantle page. The inset well presses it in."
+      lede="The raised panel lifts content off the page on a soft shadow. The inset well presses it in."
     >
-      <Demo title="Four fills" classes="--cn-surface-page / -raised / -overlay / -sunken">
+      <Demo title="Fills" classes="--cn-surface-page / -raised / -overlay / -sunken">
         <div style="width:100%;display:grid;grid-template-columns:repeat(auto-fill,176px);gap:var(--space-4)">
           {LADDER.map((l) => (
             <div key={l.token} class="cn-stack cn-gap-8" style="justify-items:center">
-              <div class="cn-edge-soft cn-r-card" style={`width:96px;height:64px;background:var(${l.token})`} />
+              <div class="cn-edge-soft cn-raised-soft cn-r-card" style={`width:96px;height:64px;background:var(${l.token})`} />
               <code class="cn-code-meta">{l.token}</code>
             </div>
           ))}
@@ -59,7 +59,7 @@ export default function SurfacesPage() {
       <p class="cn-copy">
         The panel has no padding of its own, so a table can fill it. Never
         set <code class="cn-code-inline">overflow: hidden</code> on a panel:
-        it clips tooltips and plates.
+        it clips tooltips and shadows.
       </p>
 
       <Demo title="Header with an action cluster" classes="panel-header > h2 + .band-actions">
@@ -143,11 +143,11 @@ export default function SurfacesPage() {
         title="Surface classes"
         rows={[
           { name: ".panel", notes: "The raised container. Inside another panel it takes the soft shadow." },
-          { name: ".panel-header / .panel-footer", notes: "Bands with a divider. An h2 or h3 in the header takes the title role." },
+          { name: ".panel-header / .panel-footer", notes: "Bands with no rule. An h2 or h3 in the header takes the title role." },
           { name: ".band-actions", notes: "The right side of a band. It wraps under the title when it outgrows the row." },
           { name: ".panel-body", notes: "The padded content band." },
-          { name: ".panel.is-tilted", values: "one per view", notes: "Turned 1.2deg on a hard plate. Flat at 1060px and below, upright under prefers-contrast: more." },
-          { name: ".panel.is-shell", notes: "An outermost panel that drops its border and shadow at 760px, so a phone runs edge to edge." },
+          { name: ".panel.is-tilted", values: "one per view", notes: "Turned 1.4deg. Level at 1060px and below, upright under prefers-contrast: more." },
+          { name: ".panel.is-shell", notes: "An outermost panel that drops its shadow at 760px, so a phone runs edge to edge." },
           { name: ".well", notes: "The inset container, at the card radius." },
           { name: ".scroll-well", notes: "Styles the scrollbar. With .well it fades the bottom edge as a scroll cue." },
           ...LADDER.map((l) => ({ name: l.token, values: l.mix, notes: l.use })),

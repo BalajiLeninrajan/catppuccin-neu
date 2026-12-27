@@ -4,7 +4,7 @@ export default function AvatarPage() {
   return (
     <Doc
       title="Avatar"
-      lede="An initials round. The tint, the border and the initials all come from --accent."
+      lede="An initials round. The tint and the initials both come from --accent."
     >
       <Demo title="People, each in their own accent" classes="avatar  (set --accent from the record)" row>
         {PEOPLE.map((p) => (
