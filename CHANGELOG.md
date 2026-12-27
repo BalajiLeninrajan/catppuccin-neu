@@ -9,7 +9,8 @@ on a dim screen, so fills, text and marks now carry every state.
 
 - The page takes the base fill, the same as a panel. `--cn-surface-page` is `--base` in place of `--mantle`. A page that paints mantle itself switches to `--cn-surface-page`.
 - Panels, controls, fields, tables, headers and overlays draw no line. `--edge`, `--edge-soft`, `--edge-strong` and `--control-edge` are transparent, and `prefers-contrast: more` gives them a color. A page that used one to draw its own line needs its own color.
-- Raised surfaces cast one dark shadow with no contact edge, lit top edge or light side. Controls no longer lift or slide. Hover deepens the shadow. A press moves one level down: raised goes flush, and a flush ghost carves in.
+- Raised surfaces cast one dark shadow with no contact edge, lit top edge or light side. Link and button chips deepen their shadow on hover and go flush when pressed. A flush ghost carves in.
+- Primary and secondary buttons, unchosen segmented options and accent cards keep their hard plate and the slide onto it. The plate loses its lit edge and the outline around the face. Secondary buttons and options add a soft shadow, `--neu-plate-cast`, to close the shape.
 - Disabled buttons, chips and segmented options are one flat grey body with a dim label, on `--cn-surface-disabled`.
 - Chosen options are solid mauve with the primary's ramp and grain: segmented options, engaged ghost buttons, the current step and `.cn-engaged`. They were a mauve wash inside a mauve rim.
 - Secondary buttons, ghost buttons, link and button chips and unchosen segmented options take a mauve label. Ghosts inside a `nav` stay in the body color until chosen.
@@ -21,7 +22,6 @@ on a dim screen, so fills, text and marks now carry every state.
 - `.cn-grid-*` gaps are 24 to 48px, and 24px at compact density. Segmented options sit 16px apart.
 - The progress track is 12px and `.is-lg` 16px. The slider track is 6px, with a flat 12px mauve thumb.
 - The tilted panel turns 1.4deg and drops its plate.
-- `.accent-card` keeps its colored plate. `--plate` and `--hard-offset` now apply to it alone.
 - Renamed: `.btn-ghost.is-dashed` is `.btn-ghost.is-slot`, a carve in place of a dashed outline.
 - Removed: `.cn-hard`, `.cn-pressable-slide` (use `.cn-raised-soft` with `.cn-pressable`), `.cn-edge-dashed`, `--engaged-edge`, `--cn-lit-edge`, `--cn-gloss-inset`, `--cn-switch-glow`, `--cn-carve-ring`, `--shadow-mark`, `--neu-shade`, `--neu-near` and `--neu-dark-soft`.
 

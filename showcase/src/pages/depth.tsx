@@ -159,8 +159,10 @@ export default function DepthPage() {
         title="Shadow tokens and utilities"
         rows={[
           { name: "--neu-raised", values: ".cn-raised", notes: "Panels: one long shadow, down and to the right." },
-          { name: "--neu-raised-soft", values: ".cn-raised-soft", notes: "Controls, and a panel inside a panel." },
-          { name: "--neu-raised-hover", notes: "A raised control under the pointer." },
+          { name: "--neu-raised-soft", values: ".cn-raised-soft", notes: "Link and button chips, and a panel inside a panel." },
+          { name: "--plate / --hard-offset", notes: "The color and depth of the hard side under primary and secondary buttons, unchosen options and accent cards." },
+          { name: "--neu-plate-cast", notes: "The soft shadow under a dark button's plate." },
+          { name: "--neu-raised-hover", notes: "A raised chip under the pointer." },
           { name: "--neu-raised-sm", notes: "Avatars and marks." },
           { name: "--neu-inset", values: ".cn-inset", notes: "Wells and open accordions." },
           { name: "--neu-inset-field", notes: "Fields and open slots. Carved on every side." },

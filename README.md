@@ -6,6 +6,7 @@
 
 A CSS-only dark design system in [Catppuccin](https://catppuccin.com/)
 Mocha. Surfaces are carved and raised with soft shadows and no outlines.
+Primary and secondary buttons and accent cards stand on a hard plate.
 Solid mauve marks what is chosen, so a dim screen still reads.
 
 Docs and every component: [catppuccin-neu.balajileninrajan.dev](https://catppuccin-neu.balajileninrajan.dev)
@@ -73,7 +74,7 @@ CSS is unlayered and beats both, so overrides never need `!important`.
 - Dark only. There is no light palette.
 - No script ships. Overlays use `<dialog>`, `showModal()` and `close()`. Copy buttons and toasts need your own listener.
 - Depth reads correctly only on the ground it was tuned for: a base page with panels and controls on the same base. Keep your page on `--cn-surface-page`.
-- The edges of panels, buttons and fields are shadows, at about 1.3:1. `prefers-contrast: more` and forced colors draw real edges.
+- The edges of panels and fields are shadows, at about 1.3:1. `prefers-contrast: more` and forced colors draw real edges.
 - The sizes and tracking assume Inter and JetBrains Mono. The fallback stacks stay readable but look different.
 
 ## Development

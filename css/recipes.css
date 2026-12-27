@@ -226,16 +226,27 @@
 .btn.is-sm > svg { width: 14px; height: 14px; }
 .btn.is-lg > svg { width: 18px; height: 18px; }
 
-/* ── Press ──────────────────────────────────────────────────────────────────
-   A press moves one level down. Raised goes flush, and flush goes carved.
-   Only a chosen option stays carved.                                       */
-:is(.btn-primary, .btn-secondary, .segmented > *) { box-shadow: var(--neu-raised-soft); }
-:is(.btn-primary, .btn-secondary, .segmented > *):hover:not(:disabled, [aria-disabled="true"]) { box-shadow: var(--neu-raised-hover); }
-:is(.btn-primary, .btn-secondary, .segmented > *):active:not(:disabled, [aria-disabled="true"]) { box-shadow: none; }
+/* ── Plate press ────────────────────────────────────────────────────────────
+   Primary and secondary buttons, unchosen options and accent cards stand on
+   a hard plate. Hover lifts them 1px. Held, they half-slide onto the plate,
+   which shrinks to meet them. --cn-plate-cast is a soft shadow under the
+   plate. It closes the shape of a face that matches the ground.           */
+:is(.btn-primary, .btn-secondary, .segmented > *, .accent-card) { box-shadow: var(--cn-plate), var(--cn-plate-cast, 0 0 transparent); }
+:is(.btn-secondary, .segmented > *) { --cn-plate-cast: var(--neu-plate-cast); }
+:is(.btn-primary, .btn-secondary, .segmented > *):hover:not(:disabled, [aria-disabled="true"]),
+a:hover > .accent-card { transform: translate(-1px, -1px); box-shadow: var(--cn-plate-hover), var(--cn-plate-cast, 0 0 transparent); }
+:is(.btn-primary, .btn-secondary, .segmented > *):active:not(:disabled, [aria-disabled="true"]),
+a:active > .accent-card {
+  transform: translate(calc(var(--hard-offset) / 2), calc(var(--hard-offset) / 2));
+  box-shadow: var(--cn-plate-half), var(--cn-plate-cast, 0 0 transparent);
+  transition-timing-function: var(--ease-out);
+  transition-duration: var(--t-press);
+}
 
 /* Primary. The ramp runs under the border, so the border stays transparent. */
 .btn-primary {
   --cn-fill: var(--cn-interactive);
+  --plate: color-mix(in srgb, var(--cn-interactive) 25%, var(--surface-0));
   color: var(--cn-fg-on-accent);
   border: 1px solid transparent;
   background-color: var(--cn-fill);
@@ -284,8 +295,8 @@
 }
 :is(.progress-track span, .switch:checked, .stepper > *)::before { inset: 0; }
 
-/* Secondary: the ground's own fill, lifted by shadow. The mauve label marks
-   it as pressable when the shadow cannot be seen. */
+/* Secondary: the ground's own fill on a dark plate. The mauve label marks it
+   as pressable when the plate cannot be seen. */
 .btn-secondary {
   color: var(--cn-interactive);
   border: 1px solid var(--edge);
@@ -352,6 +363,7 @@
   background-image: var(--cn-fill-ramp);
   background-origin: border-box;
   box-shadow: var(--neu-inset-fill);
+  transform: none;
 }
 
 /* Inline text button. No padding, so it sits flush with the content edge. */
@@ -603,7 +615,7 @@
   text-align: start;
   text-decoration: none;
   cursor: pointer;
-  transition: box-shadow var(--t-fast) var(--ease-out), background-color var(--t-fast), color var(--t-fast);
+  transition: transform var(--t-fast) var(--ease-spring), box-shadow var(--t-fast) var(--ease-spring), background-color var(--t-fast), color var(--t-fast);
 }
 /* A chosen option that is disabled keeps its fill and only dims. */
 .segmented > :disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
@@ -1003,8 +1015,7 @@ details.accordion::details-content { transition: content-visibility var(--t-slow
 .command.is-copied .done-glyph { display: block; }
 
 /* ── Accent cards keyed by --accent ─────────────────────────────────────────
-   The one hard plate. Hover lifts the card 1px. Held, it half-slides onto
-   the plate, which shrinks to meet it.                                     */
+   A card on a plate in its accent. The plate press moves a linked one.     */
 
 .accent-card {
   --plate: color-mix(in srgb, var(--accent) 70%, var(--surface-0));
@@ -1013,19 +1024,13 @@ details.accordion::details-content { transition: content-visibility var(--t-slow
   border: 1px solid var(--edge);
   border-radius: var(--cn-radius-card);
   background: var(--cn-surface-raised);
-  box-shadow: var(--cn-plate);
   transition: transform var(--t-fast) var(--ease-spring), box-shadow var(--t-fast) var(--ease-spring);
 }
+/* Controls inside the card reset --plate and rest on their own. */
+:where(.accent-card > *) { --plate: initial; }
 .accent-card .stat.is-lg strong { color: var(--cn-fg); }
 /* The link wrapper takes the card's radius so its focus ring traces the card. */
 a:has(> .accent-card) { border-radius: var(--cn-radius-card); color: inherit; text-decoration: none; }
-a:hover > .accent-card { transform: translate(-1px, -1px); box-shadow: var(--cn-plate-hover); }
-a:active > .accent-card {
-  transform: translate(calc(var(--hard-offset) / 2), calc(var(--hard-offset) / 2));
-  box-shadow: var(--cn-plate-half);
-  transition-timing-function: var(--ease-out);
-  transition-duration: var(--t-press);
-}
 
 /* ── Data display ───────────────────────────────────────────────────────── */
 
@@ -1475,8 +1480,8 @@ dialog:is(.modal, .drawer)[open]::backdrop { opacity: 1; }
 /* Touch screens keep :hover after a tap, so only the press runs there. */
 @media (hover: none) {
   :is(.btn-primary, .btn-secondary, .segmented > *):hover:not(:active, :disabled, .active, [aria-disabled="true"], [aria-pressed="true"], [aria-checked="true"]),
+  a:hover:not(:active) > .accent-card { transform: none; box-shadow: var(--cn-plate), var(--cn-plate-cast, 0 0 transparent); }
   :is(a, button).chip:hover:not(:active, :disabled) { box-shadow: var(--neu-raised-soft); }
-  a:hover:not(:active) > .accent-card { transform: none; box-shadow: var(--cn-plate); }
 }
 
 /* ── Slider: a range input ──────────────────────────────────────────────────

@@ -20,7 +20,7 @@ export default function IntroductionPage() {
   return (
     <Doc
       title="Introduction"
-      lede="catppuccin-neu is a dark-only design system in plain CSS: Catppuccin Mocha color, a mauve primary, soft shadows instead of outlines, carved fields and one tilted panel per view."
+      lede="catppuccin-neu is a dark-only design system in plain CSS: Catppuccin Mocha color, a mauve primary, soft shadows instead of outlines, plated buttons, carved fields and one tilted panel per view."
     >
       <Demo title="First look" row classes="btn btn-primary">
         <button type="button" class="btn btn-primary">New invoice</button>
