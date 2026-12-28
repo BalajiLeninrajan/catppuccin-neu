@@ -10,7 +10,7 @@ on a dim screen, so fills, text and marks now carry every state.
 - The page takes the base fill, the same as a panel. `--cn-surface-page` is `--base` in place of `--mantle`. A page that paints mantle itself switches to `--cn-surface-page`.
 - Panels, controls, fields, tables, headers and overlays draw no line. `--edge`, `--edge-soft`, `--edge-strong` and `--control-edge` are transparent, and `prefers-contrast: more` gives them a color. A page that used one to draw its own line needs its own color.
 - Raised surfaces cast one dark shadow with no contact edge, lit top edge or light side. Link and button chips deepen their shadow on hover and go flush when pressed. A flush ghost carves in.
-- Primary and secondary buttons, unchosen segmented options and accent cards keep their hard plate and the slide onto it. The plate loses its lit edge and the outline around the face. Secondary buttons and options add a soft shadow, `--neu-plate-cast`, to close the shape.
+- Primary and secondary buttons, unchosen segmented options and accent cards keep their hard plate. A press now slides the full depth and covers it, where it used to stop halfway. The plate loses its lit edge and the outline around the face. Secondary buttons and options add a soft shadow, `--neu-plate-cast`, to close the shape.
 - Disabled buttons, chips and segmented options are one flat grey body with a dim label, on `--cn-surface-disabled`.
 - Chosen options are solid mauve with the primary's ramp and grain: segmented options, engaged ghost buttons, the current step and `.cn-engaged`. They were a mauve wash inside a mauve rim.
 - Secondary buttons, ghost buttons, link and button chips and unchosen segmented options take a mauve label. Ghosts inside a `nav` stay in the body color until chosen.

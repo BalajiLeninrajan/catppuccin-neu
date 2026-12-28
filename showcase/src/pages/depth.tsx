@@ -162,6 +162,7 @@ export default function DepthPage() {
           { name: "--neu-raised-soft", values: ".cn-raised-soft", notes: "Link and button chips, and a panel inside a panel." },
           { name: "--plate / --hard-offset", notes: "The color and depth of the hard side under primary and secondary buttons, unchosen options and accent cards." },
           { name: "--neu-plate-cast", notes: "The soft shadow under a dark button's plate." },
+          { name: "--neu-plate-seam", notes: "The even shadow round a dark button or a card held flush." },
           { name: "--neu-raised-hover", notes: "A raised chip under the pointer." },
           { name: "--neu-raised-sm", notes: "Avatars and marks." },
           { name: "--neu-inset", values: ".cn-inset", notes: "Wells and open accordions." },

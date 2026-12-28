@@ -228,19 +228,29 @@
 
 /* ── Plate press ────────────────────────────────────────────────────────────
    Primary and secondary buttons, unchosen options and accent cards stand on
-   a hard plate. Hover lifts them 1px. Held, they half-slide onto the plate,
-   which shrinks to meet them. --cn-plate-cast is a soft shadow under the
+   a hard plate. Hover lifts them 1px. Held, they slide all the way down and
+   cover the plate. --cn-plate-cast is a soft shadow under the
    plate. It closes the shape of a face that matches the ground.           */
 :is(.btn-primary, .btn-secondary, .segmented > *, .accent-card) { box-shadow: var(--cn-plate), var(--cn-plate-cast, 0 0 transparent); }
 :is(.btn-secondary, .segmented > *) { --cn-plate-cast: var(--neu-plate-cast); }
+:is(.btn-secondary, .segmented > *):active, a:active > .accent-card { --cn-plate-cast: var(--neu-plate-seam); }
 :is(.btn-primary, .btn-secondary, .segmented > *):hover:not(:disabled, [aria-disabled="true"]),
 a:hover > .accent-card { transform: translate(-1px, -1px); box-shadow: var(--cn-plate-hover), var(--cn-plate-cast, 0 0 transparent); }
 :is(.btn-primary, .btn-secondary, .segmented > *):active:not(:disabled, [aria-disabled="true"]),
 a:active > .accent-card {
-  transform: translate(calc(var(--hard-offset) / 2), calc(var(--hard-offset) / 2));
-  box-shadow: var(--cn-plate-half), var(--cn-plate-cast, 0 0 transparent);
+  transform: translate(var(--hard-offset), var(--hard-offset));
+  box-shadow: var(--cn-plate-flush), var(--cn-plate-cast, 0 0 transparent);
   transition-timing-function: var(--ease-out);
   transition-duration: var(--t-press);
+}
+
+/* The slide moves the top left edge out from under the pointer. This covers
+   the strip it leaves, so a click that starts there still lands. */
+:is(.btn-primary, .btn-secondary, .segmented > *):active:not(:disabled, [aria-disabled="true"], [aria-busy="true"], [data-tip]) { position: relative; }
+:is(.btn-primary, .btn-secondary, .segmented > *):active:not(:disabled, [aria-disabled="true"], [aria-busy="true"], [data-tip])::after {
+  content: "";
+  position: absolute;
+  inset: calc(-2px - var(--hard-offset)) 0 0 calc(-2px - var(--hard-offset));
 }
 
 /* Primary. The ramp runs under the border, so the border stays transparent. */

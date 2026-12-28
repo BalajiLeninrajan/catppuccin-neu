@@ -142,6 +142,7 @@
   --neu-raised: 16px 18px 38px var(--neu-dark);           /* panels */
   --neu-raised-soft: 6px 6px 14px var(--neu-dark);        /* controls, a panel in a panel */
   --neu-plate-cast: 4px 5px 14px var(--neu-dark);          /* under the plate of a dark button */
+  --neu-plate-seam: 0 0 6px var(--neu-dark);               /* round a dark button or a card held flush */
   --neu-raised-hover: 8px 8px 18px var(--neu-dark);       /* a control under the pointer */
   --neu-raised-sm: 2px 3px 7px rgb(8 8 14 / .6);          /* avatars, marks */
   /* A carve is one dark wall from the top left, with no light layer. */
@@ -252,7 +253,7 @@
 /* A plate stacks one color at even steps to make a solid side. Every state keeps the same layer count so the press interpolates. */
 :where(.btn-primary, .btn-secondary, .segmented > *, .accent-card) {
   --cn-plate: calc(var(--hard-offset) * .25) calc(var(--hard-offset) * .25) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) * .5) calc(var(--hard-offset) * .5) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) * .75) calc(var(--hard-offset) * .75) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) * 1) calc(var(--hard-offset) * 1) 0 var(--plate, var(--neu-ink));
-  --cn-plate-half: calc(var(--hard-offset) / 2 * .25) calc(var(--hard-offset) / 2 * .25) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) / 2 * .5) calc(var(--hard-offset) / 2 * .5) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) / 2 * .75) calc(var(--hard-offset) / 2 * .75) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) / 2 * 1) calc(var(--hard-offset) / 2 * 1) 0 var(--plate, var(--neu-ink));
+  --cn-plate-flush: 0 0 0 var(--plate, var(--neu-ink)), 0 0 0 var(--plate, var(--neu-ink)), 0 0 0 var(--plate, var(--neu-ink)), 0 0 0 var(--plate, var(--neu-ink));
   --cn-plate-hover: calc((var(--hard-offset) + 1px) * .25) calc((var(--hard-offset) + 1px) * .25) 0 var(--plate, var(--neu-ink)), calc((var(--hard-offset) + 1px) * .5) calc((var(--hard-offset) + 1px) * .5) 0 var(--plate, var(--neu-ink)), calc((var(--hard-offset) + 1px) * .75) calc((var(--hard-offset) + 1px) * .75) 0 var(--plate, var(--neu-ink)), calc((var(--hard-offset) + 1px) * 1) calc((var(--hard-offset) + 1px) * 1) 0 var(--plate, var(--neu-ink));
 }
 

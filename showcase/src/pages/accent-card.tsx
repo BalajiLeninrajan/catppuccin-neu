@@ -57,7 +57,7 @@ export default function AccentCardPage() {
         rows={[
           { name: "--accent", values: "a hex from the record", default: "var(--mauve)", notes: "Set inline from data. The plate and the data marks read it." },
           { name: ".accent-card", notes: "Text inside stays neutral. A progress fill, an avatar and a .mark keep the accent." },
-          { name: "a > .accent-card", notes: "Lifts on hover, slides onto the plate when pressed. Primary and secondary buttons press the same way." },
+          { name: "a > .accent-card", notes: "Lifts on hover, slides down over the plate when pressed. Primary and secondary buttons press the same way." },
         ]}
       />
 
