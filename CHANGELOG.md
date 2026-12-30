@@ -18,7 +18,7 @@ on a dim screen, so fills, text and marks now carry every state.
 - The switch paddle is a flat 22px square that slides across with no tilt, spring or shadow, and looks the same size on and off.
 - Fields take a faint grey fill, `--cn-surface-field`, carved on every side by `--neu-inset-field`. An invalid field takes a red fill and a glyph in place of the red ring. A read-only field is plain text with no rule.
 - Body text is `--text` and muted text `--subtext-1`, each one stop brighter. Field, choice, tag and `.cn-label` text is 600. The stacked `.stat` label is no longer uppercase.
-- Radii: panel 24px, card 16px, control 14px, chip 8px, and new `--cn-radius-control-sm` (10px) and `--cn-radius-check` (6px). Fields take the control radius. Chips, steps and marks take the chip radius in place of a full pill. Compact density steps every radius down.
+- Radii: panel, card and control stay 16, 12 and 8px. Chips go from 4 to 6px, with new `--cn-radius-control-sm` (6px) and `--cn-radius-check` (5px). Field labels and help text line up with the field edge, without the 1px indent. Fields take the control radius. Chips, steps and marks take the chip radius in place of a full pill. Compact density steps every radius down.
 - `.cn-grid-*` gaps are 24 to 48px, and 24px at compact density. Segmented options sit 16px apart.
 - The progress track is 12px and `.is-lg` 16px. The slider track is 6px, with a flat 12px mauve thumb.
 - A segmented option with only a label centers it. A note that runs out of room drops under its label.

@@ -47,12 +47,12 @@ shadows, smaller radii and tighter tables.
 
 ## Depth
 
-Light comes from the top left. Every surface sits at one of five heights.
+Light comes from the top left. Every surface sits at one of six heights.
 
 | Height | What draws it | Who |
 | --- | --- | --- |
-| below the ground | crust under `--neu-inset` or `--neu-inset-soft`, or `--cn-surface-field` under `--neu-inset-field` for fields and open slots | fields, wells, the code wells, off controls, steps, the open accordion |
-| the ground | base | the page, the topbar, ghost buttons, table rows |
+| below the ground | crust under `--neu-inset` or `--neu-inset-soft`, or `--cn-surface-field` under `--neu-inset-field` for fields and open slots, or a 4% mauve tint under `--neu-inset` for the open accordion | fields, wells, the code wells, off controls, steps, the open accordion |
+| the ground | mantle | the page, ghost buttons on it |
 | raised, a control | base under `--neu-raised-soft` | link and button chips, a panel in a panel |
 | on a plate | a hard side `--hard-offset` deep, in `--plate` | primary and secondary buttons, unchosen segmented options, accent cards |
 | raised, a panel | base under `--neu-raised` | panels, the tilted panel |
@@ -63,7 +63,7 @@ Light comes from the top left. Every surface sits at one of five heights.
 - A chosen option, a checked control and the primary are solid mauve with the ramp and the grain. Chosen and checked ones are pressed in with `--neu-inset-fill`, and the primary stands on a plate.
 - Off controls show `--control-mark`, a pale dot or paddle, on crust. The switch paddle is flat, has no shadow and slides straight across.
 - Edges are 1px borders on `--edge`, `--edge-soft`, `--edge-strong` and `--control-edge`. All four are transparent until `prefers-contrast: more`, and forced colors paints them.
-- Radii step down with size: panel 24px, card 16px, control 14px, small control 10px, chip 8px, checkbox 6px. Only bars are fully round.
+- Radii step down with size: panel 16px, card 12px, control 8px, small control 6px, chip 6px, checkbox 5px. Only bars are fully round.
 - Soft shadow is most of the system, and the plate is the other half of it. Primary and secondary buttons, unchosen options and accent cards stand on one. Each lifts 1px on hover and slides all the way down when held, so the plate is covered. The plate is dark mauve under the primary, near black under a secondary or an option, and the `--accent` under a card. A secondary and an option also keep a soft shadow, `--neu-plate-cast`, because their face matches the ground. Held, that shadow tightens to an even seam, `--neu-plate-seam`.
 - No static label is raised. A static chip is a flat grey fill. The avatar and the mark are the small static things on a shadow.
 - Give a panel at least 24px of room, and 48px where the page has it, so its cast is not cut off.

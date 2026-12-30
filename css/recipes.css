@@ -420,7 +420,7 @@ a:active > .accent-card {
 
 .field label {
   display: block;
-  margin: 0 0 var(--space-2) 1px;
+  margin: 0 0 var(--space-2);
   color: var(--cn-fg-body);
   font: var(--cn-type-ui-weight) var(--cn-type-label-size)/var(--cn-type-label-leading) var(--sans);
   letter-spacing: 0;
@@ -466,7 +466,7 @@ a:active > .accent-card {
 }
 .field small {
   display: block;
-  margin: var(--space-1) 1px 0;
+  margin: var(--space-1) 0 0;
   color: var(--cn-fg-muted);
   font: var(--cn-type-meta-weight) var(--cn-type-meta-size)/var(--cn-type-meta-leading) var(--sans);
 }
@@ -502,7 +502,7 @@ a:active > .accent-card {
 /* Read-only reads as printed text: no carve and no fill. */
 :is(.input, .field :is(input, textarea))[readonly] {
   color: var(--cn-fg-body);
-  padding-inline: 1px;   /* lines up with the label */
+  padding-inline: 0;   /* lines up with the label */
   background: transparent;
   box-shadow: none;
   cursor: default;
@@ -835,11 +835,11 @@ a:active > .accent-card {
   border-bottom: 1px solid var(--edge-soft);
   transition: box-shadow var(--t-base) var(--ease-out), border-color var(--t-base), border-radius var(--t-base);
 }
-/* Open is a crust carve, the same as a well. */
+/* Open is a carve in a faint mauve tint. The full wash would dim the fold's body text. */
 .accordion:is(:has(> label > input:checked), [data-open], [open]) {
   border-radius: var(--cn-radius-card);
   border-bottom-color: transparent;
-  background: var(--cn-surface-sunken);
+  background: color-mix(in srgb, var(--cn-interactive) 4%, transparent);
   box-shadow: var(--neu-inset);
 }
 .accordion:is(:has(> label > input:checked), [data-open], [open]) > :is(label, summary) { color: var(--cn-interactive); }

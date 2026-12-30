@@ -129,12 +129,12 @@
   --space-7: 48px;
 
   /* Radius by role, stepping down with size. Only bars use 999px, and rounds use 50%. */
-  --cn-radius-panel: 24px;
-  --cn-radius-card: 16px;
-  --cn-radius-control: 14px;
-  --cn-radius-control-sm: 10px;      /* small and icon buttons */
-  --cn-radius-chip: 8px;             /* tags, chips, marks, the switch */
-  --cn-radius-check: 6px;            /* the checkbox */
+  --cn-radius-panel: 16px;
+  --cn-radius-card: 12px;
+  --cn-radius-control: 8px;
+  --cn-radius-control-sm: 6px;       /* small and icon buttons */
+  --cn-radius-chip: 6px;             /* tags, chips, marks, the switch */
+  --cn-radius-check: 5px;            /* the checkbox */
 
   /* Neumorphic depth, lit from the top left. Dark shadow only: no light
      side, no rim and no contact edge. */
@@ -285,11 +285,11 @@
   --hard-offset: 2px;
   --control-h: 1.75rem;
   --control-h-sm: max(24px, 1.625rem); /* 26px, never under the 24px target floor */
-  --cn-radius-panel: 16px;
-  --cn-radius-card: 12px;
-  --cn-radius-control: 8px;
-  --cn-radius-control-sm: 8px;
-  --cn-radius-chip: 6px;
+  --cn-radius-panel: 12px;
+  --cn-radius-card: 10px;
+  --cn-radius-control: 6px;
+  --cn-radius-control-sm: 6px;
+  --cn-radius-chip: 5px;
   --cn-grid-gap: var(--space-5);
   --neu-raised: 8px 9px 20px var(--neu-dark);
   --neu-inset-field: inset 2px 2px 6px rgb(8 8 14 / .75), inset -1px -1px 4px rgb(8 8 14 / .45);
