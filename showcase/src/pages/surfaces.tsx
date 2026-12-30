@@ -2,8 +2,8 @@ import { Doc, Demo, Props, CodeBlock } from "../lib/doc";
 
 /* The fills, from the page up and then down into the well. */
 const LADDER = [
-  { token: "--cn-surface-page", mix: "base", use: "The page, the app shell, the topbar." },
-  { token: "--cn-surface-raised", mix: "base", use: "Panels, buttons, accent cards. The same fill as the page." },
+  { token: "--cn-surface-page", mix: "mantle", use: "The page and the app shell." },
+  { token: "--cn-surface-raised", mix: "base", use: "Panels, the topbar, buttons, accent cards. One step above the page." },
   { token: "--cn-surface-overlay", mix: "surface-0 90% into base", use: "Toasts, tooltips, the select list. Dialogs and drawers take the raised fill." },
   { token: "--cn-surface-sunken", mix: "crust", use: "Wells, off controls, steps to come." },
   { token: "--cn-surface-field", mix: "surface-0 45% into base", use: "Fields and open slots." },

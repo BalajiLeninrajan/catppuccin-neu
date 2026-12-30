@@ -4,8 +4,8 @@ import { TONE_GLYPH, NEEDS_GLYPH } from "../lib/glyphs";
 /* The full Mocha set: token name, hex, the job it does here. */
 const GROUNDS = [
   { name: "crust", hex: "#11111b", note: "Wells, scrims, the progress track, text on accent fills." },
-  { name: "mantle", hex: "#181825", note: "A quiet recess, such as a sidebar." },
-  { name: "base", hex: "#1e1e2e", note: "The page, and every panel and control raised from it." },
+  { name: "mantle", hex: "#181825", note: "The page." },
+  { name: "base", hex: "#1e1e2e", note: "Every panel and control raised from the page." },
   { name: "surface-0", hex: "#313244", note: "Row separators. Mixed into base for overlays." },
   { name: "surface-1", hex: "#45475a", note: "The hover wash." },
   { name: "surface-2", hex: "#585b70", note: "Spinner tracks, scrollbar thumbs and, under prefers-contrast: more, separators." },
@@ -99,19 +99,19 @@ export default function ColorsPage() {
       <h2 class="cn-title">Semantic roles</h2>
       <p class="cn-copy">
         Recipes read a role, not a palette name. Under{" "}
-        <code class="cn-code-inline">prefers-contrast: more</code> each text
-        role moves one stop lighter. Ratios are on base, the panel fill.
+        <code class="cn-code-inline">prefers-contrast: more</code> muted
+        text moves one stop lighter. Ratios are on base, the panel fill.
       </p>
 
       <Props
         title="Role tokens"
         rows={[
           { name: "--cn-fg", values: "text · 11.3:1", notes: "Headings, names, values." },
-          { name: "--cn-fg-body", values: "subtext-1 · 9.3:1", notes: "Running text, labels, table cells." },
-          { name: "--cn-fg-muted", values: "subtext-0 · 7.4:1", notes: "Meta, help, table heads." },
+          { name: "--cn-fg-body", values: "text · 11.3:1", notes: "Running text, labels, table cells." },
+          { name: "--cn-fg-muted", values: "subtext-1 · 9.3:1", notes: "Meta, help, table heads." },
           { name: "--cn-fg-placeholder", values: "overlay-2 · 5.8:1", notes: "Placeholders. The floor for readable text." },
           { name: "--cn-fg-on-accent", values: "crust · 9.2:1 on mauve", notes: "Text on a solid accent fill." },
-          { name: "--cn-interactive", values: "mauve · 8.1:1", notes: "Links, the primary, checked controls." },
+          { name: "--cn-interactive", values: "mauve · 8.1:1", notes: "Pressable labels, the primary, chosen and checked controls." },
           { name: "--cn-interactive-hover", values: "pink", notes: "Their hover." },
           { name: "--cn-focus", values: "text · 11.3:1", notes: "The focus ring." },
           { name: "--cn-danger", values: "red · 7.1:1", notes: "Errors, overdue, destructive actions." },
@@ -224,7 +224,7 @@ export default function ColorsPage() {
           { name: ".cn-tone-{danger,warning,success,info}", notes: "Sets --tone from a status role." },
           { name: ".cn-tone-{red,green,peach,yellow,blue,mauve}", notes: "Sets --tone from a hue." },
           { name: ".cn-tint", notes: "The tone at 4% as a fill. Pair with .cn-tone-*." },
-          { name: ".cn-bg-base / .cn-bg-mantle / .cn-bg-well", notes: "The page and panel fill, a recess and the well fill." },
+          { name: ".cn-bg-base / .cn-bg-mantle / .cn-bg-well", notes: "The panel fill, the page fill and the well fill." },
           { name: ".cn-edge", notes: "A 1px edge that stays clear until prefers-contrast: more or forced colors." },
           { name: ".cn-edge-soft", notes: "The same for inner separators, one stop quieter." },
         ]}

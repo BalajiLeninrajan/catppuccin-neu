@@ -16,8 +16,8 @@ run a browser. A page that loads the CSS from the CDN can fetch it at
 - **No single-use recipes.** Anything that cannot be generalized lives in the page's own CSS.
 - **Generic content.** Docs, README and CSS comments never name a consumer project.
 - **Dark only.** There is no light palette, and the CSS answers the contrast, motion, transparency, forced-colors, pointer and hover media queries.
-- **Shadows, not outlines.** The page, panels and controls share the base fill, and only a dark shadow lifts one off another. Nothing draws a border, a rule or a light edge. The focus ring is the one outline.
-- **A shadow is never the only cue.** Black on base reaches about 1.28:1 at most, so a dim screen loses it. Solid mauve marks a chosen option, a mauve label marks a pressable one, and an off control carries a pale mark on crust.
+- **Shadows, not outlines.** The page is mantle, everything on it is base, and a dark shadow lifts one off another. Nothing draws a border, a rule or a light edge. The focus ring is the one outline.
+- **A shadow is never the only cue.** Black on mantle reaches about 1.2:1 at most, and base on mantle 1.07:1, so a dim screen loses it. Solid mauve marks a chosen option, a mauve label marks a pressable one, and an off control carries a pale mark on crust.
 - **Overlays take a lighter step** and anything below the ground is crust, except a field. A field is a faint grey, `--cn-surface-field`, carved on every side.
 - **A carve is darkness only.** One dark wall falls from the top left, with no light lip, inner glow or colored inner shadow.
 - **Mauve is interaction.** Red, yellow, green and blue are danger, warning, success and info, and every other hue marks identity only, as an `--accent`.

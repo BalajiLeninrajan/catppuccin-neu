@@ -52,9 +52,10 @@
   --mono: "JetBrains Mono", "JetBrainsMono Nerd Font", "JetBrainsMono Nerd Font Mono", "JetBrains Mono Fallback",
           ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Surfaces. The page and everything raised share the base fill, so only
-     shadow lifts a panel. Overlays are a step lighter, carves are crust. */
-  --cn-surface-page: var(--base);
+  /* Surfaces. The page is mantle and everything on it is base, so a panel
+     still shows on a screen too dim for its shadow. Overlays are a step
+     lighter, carves are crust. */
+  --cn-surface-page: var(--mantle);
   --cn-surface-raised: var(--base);
   --cn-surface-overlay: color-mix(in srgb, var(--surface-0) 90%, var(--base));
   --cn-surface-sunken: var(--crust);
@@ -200,7 +201,8 @@
   --control-h: 2.875rem;
   --control-h-sm: 2.125rem;
   --band-h: 64px;                    /* panel, modal and drawer header bands */
-  --band-pad: var(--space-3) var(--space-5);
+  --band-inset: var(--space-5);      /* the side padding of a band, and of a table in a panel */
+  --band-pad: var(--space-3) var(--band-inset);
   --band-title-size: var(--cn-type-title-size);
   --body-pad: var(--space-5);
   --cell-pad: var(--space-3) var(--space-4);
@@ -296,7 +298,8 @@
   --neu-raised-hover: 4px 4px 10px var(--neu-dark);
   --neu-plate-cast: 2px 3px 9px var(--neu-dark);
   --band-h: 44px;
-  --band-pad: var(--space-2) var(--space-4);
+  --band-inset: var(--space-4);
+  --band-pad: var(--space-2) var(--band-inset);
   --band-title-size: var(--cn-type-ui-size);
   --body-pad: var(--space-3) var(--space-4);
   --cell-pad: var(--space-1) var(--space-2);

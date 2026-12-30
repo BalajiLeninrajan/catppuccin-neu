@@ -131,7 +131,7 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: var(--space-5);
-  background: color-mix(in srgb, var(--cn-surface-page) 91%, transparent);
+  background: color-mix(in srgb, var(--cn-surface-raised) 91%, transparent);
   border-bottom: 1px solid var(--edge-soft);
   backdrop-filter: blur(14px);
   box-shadow: var(--shadow-cast);
@@ -616,7 +616,8 @@ a:active > .accent-card {
   padding: var(--space-3) var(--space-4);
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  align-content: center;
+  gap: 0 var(--space-2);
   color: var(--cn-interactive);
   border: 1px solid var(--edge);
   border-radius: var(--cn-radius-control);
@@ -631,6 +632,9 @@ a:active > .accent-card {
 .segmented > :disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
 .segmented > :disabled small { color: inherit; }
 .segmented b { font: inherit; }
+/* A lone label is centered. A note that runs out of room drops under its label. */
+.segmented:not(.is-stacked) > :not(:has(small)) { justify-content: center; text-align: center; }
+.segmented > :has(> small):not(:has(> svg)) { flex-wrap: wrap; }
 /* The chosen label is dark on mauve, so it goes one weight up. */
 .segmented > :is(.active, [aria-pressed="true"], [aria-checked="true"]) { font-weight: var(--cn-type-heading-weight); }
 .segmented > * > svg { width: 16px; height: 16px; flex: 0 0 auto; }
@@ -1046,7 +1050,7 @@ a:has(> .accent-card) { border-radius: var(--cn-radius-card); color: inherit; te
 
 /* Stat: <div class="stat"><span>Label</span><strong>48</strong></div>
    .is-lg is the hero value. .is-inline is a baseline row. */
-.stat { min-width: 0; padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); }
+.stat { min-width: 0; padding: var(--space-3) 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .stat > span {
   color: var(--cn-fg-muted);
   font: var(--cn-type-label-weight) var(--cn-type-label-size)/var(--cn-type-label-leading) var(--sans);
@@ -1155,6 +1159,13 @@ a:has(> .accent-card) { border-radius: var(--cn-radius-card); color: inherit; te
 .data-table th:is([aria-sort="ascending"], [aria-sort="descending"]) { color: var(--cn-fg); }
 .data-table th:is([aria-sort="ascending"], [aria-sort="descending"]) > button::after { opacity: 1; }
 .data-table th[aria-sort="ascending"] > button::after { transform: rotate(180deg); }
+
+/* In a panel, the outer cells and ranked rows line up with the header title. */
+@media (min-width: 761px) {
+  .panel > :is(.data-table, .table-scroll) :is(th, td):first-child { padding-inline-start: var(--band-inset); }
+  .panel > :is(.data-table, .table-scroll) :is(th, td):last-child { padding-inline-end: var(--band-inset); }
+}
+.panel > .ranked-row { padding-inline: var(--band-inset); }
 
 /* Sticky header. A short cast parts it from the rows that slide under it. */
 .data-table.is-sticky-head th {
@@ -1471,7 +1482,6 @@ dialog:is(.modal, .drawer)[open]::backdrop { opacity: 1; }
 /* 520: small phone: horizontal rows stack, oversized numerals step down. */
 @media (max-width: 520px) {
   .segmented { grid-auto-flow: row; }
-  .stat { padding-inline: var(--space-2); }
   .stat strong { font-size: var(--cn-type-lede-size); }
   .stat.is-lg strong { font-size: var(--cn-type-value-size); }
   :is(.panel-header, .modal > header, .drawer > header) :is(h2, h3) { font-size: min(var(--band-title-size), var(--cn-type-body-size)); }
@@ -1483,7 +1493,7 @@ dialog:is(.modal, .drawer)[open]::backdrop { opacity: 1; }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .topbar { background: var(--cn-surface-page); backdrop-filter: none; }
+  .topbar { background: var(--cn-surface-raised); backdrop-filter: none; }
   dialog:is(.modal, .drawer)::backdrop { backdrop-filter: none; background: color-mix(in srgb, var(--crust) 88%, transparent); }
 }
 

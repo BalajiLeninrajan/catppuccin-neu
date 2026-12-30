@@ -42,15 +42,15 @@ export default function DepthPage() {
             <Height name="Below the ground" cls=".well" note="One dark wall from the top left over the crust fill.">
               <div class="well cn-meta" style={SPEC_BOX}>Search invoices</div>
             </Height>
-            <Height name="The ground" cls="--cn-surface-page" note="Base and nothing else.">
+            <Height name="The ground" cls="--cn-surface-page" note="Mantle and nothing else.">
               <div class="cn-meta" style={SPEC_BOX}>Invoice #1042</div>
             </Height>
-            <Height name="Raised, a control" cls=".cn-raised-soft" note="The same fill on a short shadow.">
+            <Height name="Raised, a control" cls=".cn-raised-soft" note="Base on a short shadow.">
               <div class="cn-bg-base cn-raised-soft cn-r-control cn-meta" style={SPEC_BOX}>Export</div>
             </Height>
           </div>
           <div style={THREE_UP}>
-            <Height name="Raised, a panel" cls=".panel" note="The same fill on a long shadow.">
+            <Height name="Raised, a panel" cls=".panel" note="Base on a long shadow.">
               <div class="panel cn-meta" style={SPEC_BOX}>Revenue</div>
             </Height>
             <Height name="The same panel, tipped" cls=".is-tilted" note="The one tilted aside, turned 1.4deg.">
@@ -64,7 +64,7 @@ export default function DepthPage() {
       </Demo>
 
       <p class="cn-copy">
-        Black on base reaches about 1.28:1 at most, so a shadow alone
+        Black on mantle reaches about 1.2:1 at most, so a shadow alone
         vanishes on a dim screen. It is the look and never the only cue: a
         chosen option is solid mauve, a pressable label is mauve text and an
         off control carries a pale mark.

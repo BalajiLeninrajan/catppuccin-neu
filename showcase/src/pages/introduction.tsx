@@ -30,7 +30,7 @@ export default function IntroductionPage() {
       </Demo>
 
       <p class="cn-copy">
-        The page and its panels share one fill, and only a shadow lifts a
+        The page is mantle, everything on it is base, and a shadow lifts a
         panel off it. The light comes from the top left, so every shadow falls
         down and to the right. Shadows fade on a dim screen, so solid mauve
         marks what is chosen and a mauve label marks what you can press.
