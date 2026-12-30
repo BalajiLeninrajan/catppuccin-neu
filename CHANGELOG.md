@@ -23,6 +23,7 @@ on a dim screen, so fills, text and marks now carry every state.
 - The progress track is 12px and `.is-lg` 16px. The slider track is 6px, with a flat 12px mauve thumb.
 - A segmented option with only a label centers it. A note that runs out of room drops under its label.
 - In a panel, the outer cells of a table and the ranked rows line up with the header title, on the new `--band-inset`. `.stat` has no side padding, so it lines up with the text around it.
+- A ghost button at either end of a `.panel-footer` lines up its label with the content, not its box. A bare icon button at the end of a panel, modal or drawer header does the same with its glyph.
 - The tilted panel turns 1.4deg and drops its plate.
 - Renamed: `.btn-ghost.is-dashed` is `.btn-ghost.is-slot`, a carve in place of a dashed outline.
 - Renamed: `--cn-plate-half` is `--cn-plate-flush`, a plate with no offset for a face held all the way down.

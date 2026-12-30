@@ -331,6 +331,15 @@ a:active > .accent-card {
 .btn.btn-ghost.is-danger { --tone: var(--cn-danger); color: var(--cn-danger); }
 .btn-ghost.is-danger:hover:not(:disabled, [aria-disabled="true"]) { color: var(--cn-danger); background: color-mix(in srgb, var(--cn-danger) 14%, transparent); }
 
+/* A ghost has no body at rest, so at either end of a footer its label lines up
+   with the content. The slim padding keeps its hover fill inside the panel. */
+.panel-footer > .btn-ghost:not(.is-slot, .is-icon, [aria-pressed]):is(:first-child, :last-child) { padding-inline: var(--space-2); }
+.panel-footer > .btn-ghost:not(.is-slot, .is-icon, [aria-pressed]):first-child { margin-inline-start: calc(-1px - var(--space-2)); }
+.panel-footer > .btn-ghost:not(.is-slot, .is-icon, [aria-pressed]):last-child { margin-inline-end: calc(-1px - var(--space-2)); }
+
+/* The same for the glyph of a close button at the end of a header. */
+:is(.panel-header, .modal > header, .drawer > header) > .btn.is-icon:not(.btn-secondary, .is-lg, [aria-pressed]):last-child { margin-inline-end: calc((var(--space-4) - var(--control-h-sm)) / 2); }
+
 /* An open slot, such as an add row: a carve waiting to be filled. */
 .btn-ghost.is-slot {
   border-radius: var(--cn-radius-card);
