@@ -35,12 +35,12 @@
 
   /* Semantic roles. Recipes read these for a job. */
   --cn-fg: var(--text);                  /* headings, names, values */
-  --cn-fg-body: var(--subtext-1);        /* running text */
-  --cn-fg-muted: var(--subtext-0);       /* meta, help, table heads */
+  --cn-fg-body: var(--text);             /* running text */
+  --cn-fg-muted: var(--subtext-1);       /* meta, help, table heads */
   --cn-fg-placeholder: var(--overlay-2); /* placeholders, code line numbers */
   --cn-fg-faint: var(--overlay-1);       /* decorative icons */
   --cn-fg-on-accent: var(--crust);
-  --cn-interactive: var(--mauve);        /* links, the primary, checked controls */
+  --cn-interactive: var(--mauve);        /* pressable labels, the primary, chosen and checked controls */
   --cn-interactive-hover: var(--pink);
   --cn-focus: var(--text);
   --cn-danger: var(--red);
@@ -52,11 +52,17 @@
   --mono: "JetBrains Mono", "JetBrainsMono Nerd Font", "JetBrainsMono Nerd Font Mono", "JetBrains Mono Fallback",
           ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Surfaces. The page is mantle, raised is base, overlays are a step lighter. */
+  /* Surfaces. The page is mantle and everything on it is base, so a panel
+     still shows on a screen too dim for its shadow. Overlays are a step
+     lighter, carves are crust. */
   --cn-surface-page: var(--mantle);
   --cn-surface-raised: var(--base);
   --cn-surface-overlay: color-mix(in srgb, var(--surface-0) 90%, var(--base));
   --cn-surface-sunken: var(--crust);
+  /* A field is a faint grey carved on every side. The fill keeps the box
+     findable on a screen too dim to show the shadow. */
+  --cn-surface-field: color-mix(in srgb, var(--surface-0) 45%, var(--base));
+  --cn-surface-disabled: color-mix(in srgb, var(--surface-0) 50%, var(--base)); /* a flat, dead button */
 
   /* Type roles. */
   --cn-type-micro-size: .75rem;
@@ -122,62 +128,65 @@
   --space-6: 32px;
   --space-7: 48px;
 
-  /* Radius by role. Pills use 999px and rounds use 50%. */
+  /* Radius by role, stepping down with size. Only bars use 999px, and rounds use 50%. */
   --cn-radius-panel: 16px;
   --cn-radius-card: 12px;
   --cn-radius-control: 8px;
-  --cn-radius-chip: 4px;
+  --cn-radius-control-sm: 6px;       /* small and icon buttons */
+  --cn-radius-chip: 6px;             /* tags, chips, marks, the switch */
+  --cn-radius-check: 5px;            /* the checkbox */
 
-  /* Neumorphic depth, lit from the top left. */
+  /* Neumorphic depth, lit from the top left. Dark shadow only: no light
+     side, no rim and no contact edge. */
   --neu-ink: rgb(8 8 14);
-  --neu-dark: rgb(8 8 14 / .8);
-  --neu-dark-soft: rgb(17 17 27 / .30);
-  /* Raised: a 1px contact edge, a near shadow, then the cast. */
-  --neu-shade: rgb(8 8 14 / .72);
-  --neu-near: rgb(8 8 14 / .8);
-  --neu-raised: 1px 1px 0 var(--neu-ink), 4px 6px 10px var(--neu-near), 10px 12px 24px var(--neu-shade);
-  /* The soft raise: contact and a short cast. */
-  --neu-raised-soft: 1px 1px 0 var(--neu-ink), 3px 4px 9px rgb(8 8 14 / .5);
+  --neu-dark: rgb(8 8 14 / .74);
+  --neu-raised: 16px 18px 38px var(--neu-dark);           /* panels */
+  --neu-raised-soft: 6px 6px 14px var(--neu-dark);        /* controls, a panel in a panel */
+  --neu-plate-cast: 4px 5px 14px var(--neu-dark);          /* under the plate of a dark button */
+  --neu-plate-seam: 0 0 6px var(--neu-dark);               /* round a dark button or a card held flush */
+  --neu-raised-hover: 8px 8px 18px var(--neu-dark);       /* a control under the pointer */
+  --neu-raised-sm: 2px 3px 7px rgb(8 8 14 / .6);          /* avatars, marks */
   /* A carve is one dark wall from the top left, with no light layer. */
-  --neu-inset: inset 3px 3px 8px var(--neu-dark);
-  --neu-inset-soft: inset 2px 2px 5px rgb(8 8 14 / .5);
+  --neu-inset: inset 4px 4px 10px var(--neu-dark);
+  --neu-inset-soft: inset 2px 2px 6px rgb(8 8 14 / .7);
+  /* Thin at the sides. A wide dark wall there makes the field look inset from its label. */
+  --neu-inset-field: inset 1px 3px 6px -1px rgb(8 8 14 / .8), inset -1px -2px 5px -1px rgb(8 8 14 / .45);
+  --neu-inset-invalid: inset 6px 7px 14px rgb(8 8 14 / .8);
+  /* The same wall on a solid accent fill. */
+  --neu-inset-fill: inset 3px 3px 8px rgb(17 17 27 / .42);
+  /* The border sits outside that wall, so it takes the wall's edge values.
+     Clear, it would show as a bright rim. */
+  --cn-fill-edge: rgb(17 17 27 / .32) rgb(17 17 27 / .1) rgb(17 17 27 / .1) rgb(17 17 27 / .32);
 
-  /* The lit top edge of plates and nested panels. */
-  --cn-lit-edge: inset 0 1px color-mix(in srgb, var(--surface-2) 45%, transparent);
   --shadow-pop:  0 24px 70px rgb(8 8 14 / .8), 0 8px 24px rgb(8 8 14 / .45);
-  --shadow-cast: 0 5px 12px var(--neu-dark-soft);
-  --shadow-mark: 2px 2px 5px var(--neu-dark-soft), inset 0 1px rgb(255 255 255 / .1);
-
-  --cn-gloss-inset: inset 0 1px rgb(255 255 255 / .16);
-  --cn-switch-glow: 0 0 8px color-mix(in srgb, var(--cn-interactive) 25%, transparent);
+  --shadow-cast: 0 8px 20px rgb(8 8 14 / .5);
 
   /* Contract properties: set on an element or wrapper to re-key a subtree.
-     --plate is undeclared so a subtree can set it. Read var(--plate, var(--neu-ink)). */
+     --plate and --hard-offset color and size the plate under primary and
+     secondary buttons, unchosen options and accent cards. */
   --accent: var(--mauve);            /* per-instance accent; legend swatches read --series, then --tone */
   --tone: var(--cn-info);            /* status color; info until a .cn-tone-* sets it */
   --hard-offset: 4px;
   --page-gutter: clamp(var(--space-3), 3vw, var(--space-6));
   --page-pad: clamp(var(--space-5), 4vw, var(--space-7));
   --cn-measure: 68ch;
-  --cn-grid-gap: var(--space-5);
+  --cn-grid-gap: clamp(var(--space-5), 4vw, var(--space-7)); /* room for a panel's cast */
 
   /* Mix tokens. --tint is declared at its use sites below, because a
      var() resolves where it is declared. */
-  --edge:      color-mix(in srgb, var(--surface-2) 70%, transparent); /* raised-surface hairline */
-  --edge-soft: color-mix(in srgb, var(--surface-1) 38%, transparent); /* inner separators */
-  --wash:      color-mix(in srgb, var(--cn-interactive) 23%, var(--base));
-  --engaged-edge: color-mix(in srgb, var(--cn-interactive) 70%, transparent);
+  /* Nothing draws a line at rest. The edges stay in the box as transparent
+     borders, and prefers-contrast: more gives them a color. */
+  --edge: transparent;               /* raised surfaces and controls */
+  --edge-soft: transparent;          /* inner separators */
+  --edge-strong: transparent;        /* overlays */
+  --control-edge: transparent;       /* checkbox, radio and switch */
+  --cn-field-ring: inset 0 0 0 1px var(--control-edge);
+  --cn-well-ring: inset 0 0 0 1px var(--edge-soft);
+  --control-mark: var(--overlay-2);  /* the pale mark of an off control: a dot or a paddle */
+  --wash:      color-mix(in srgb, var(--cn-interactive) 20%, var(--base)); /* a hovered row, a picked list option */
   --hover:     color-mix(in srgb, var(--surface-1) 60%, transparent);
-  --control-edge: var(--overlay-1);  /* unchecked control edges, the off paddle, the slider thumb */
   /* Disabled controls dim to this. The primary goes flat instead. */
   --disabled-opacity: .7;
-  /* Carve rings, even on all four sides. Live fields take --cn-field-ring,
-     disabled fields --cn-carve-ring, and wells --cn-well-ring. */
-  --cn-field-ring: inset 0 0 0 1px color-mix(in srgb, var(--surface-2) 85%, transparent);
-  --cn-carve-ring: inset 0 0 0 1px var(--surface-1);
-  --cn-well-ring: inset 0 0 0 1px color-mix(in srgb, var(--surface-1) 50%, var(--surface-0));
-  /* The overlay hairline. */
-  --edge-strong: var(--surface-2);
 
   /* Fill grain. --grain is its strength on solid accent fills; 0 turns it off. */
   --grain: .22;
@@ -186,13 +195,15 @@
   --cn-grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --cn-grain-tile: 160px;
   /* Field glyphs. Palette hexes, since a data URI cannot read a custom property. */
+  --cn-invalid-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f38ba8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m9 9 6 6M15 9l-6 6'/%3E%3C/svg%3E");
   --cn-chevron-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237f849c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 
   /* Density knobs. Compact overrides them below. */
   --control-h: 2.875rem;
   --control-h-sm: 2.125rem;
   --band-h: 64px;                    /* panel, modal and drawer header bands */
-  --band-pad: var(--space-3) var(--space-5);
+  --band-inset: var(--space-5);      /* the side padding of a band, and of a table in a panel */
+  --band-pad: var(--space-3) var(--band-inset);
   --band-title-size: var(--cn-type-title-size);
   --body-pad: var(--space-5);
   --cell-pad: var(--space-3) var(--space-4);
@@ -240,22 +251,18 @@
 :where(.cn-tint, .tag, .banner, .input, .field :is(input, select, textarea), .btn.is-icon) {
   --tint: color-mix(in srgb, var(--tone) 4%, transparent);
   --tone-wash: color-mix(in srgb, var(--tone) 12%, transparent);
-  --tone-edge: color-mix(in srgb, var(--tone) 40%, transparent);
-  --tone-border: color-mix(in srgb, var(--tone) 25%, var(--surface-0));
 }
 
-/* The plates read the element's own --plate and --hard-offset, so they are declared
-   where they are drawn. Each stacks one ink at even steps to make a solid side.
-   Rest, half and hover keep the same layer count so the press interpolates. */
-:where(.btn-primary, .btn-secondary, .segmented > *, .accent-card, .chip, .panel.is-tilted, .cn-hard, .cn-pressable-slide) {
-  --cn-plate: calc(var(--hard-offset) * .25) calc(var(--hard-offset) * .25) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) * .5) calc(var(--hard-offset) * .5) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) * .75) calc(var(--hard-offset) * .75) 0 var(--plate, var(--neu-ink)), var(--hard-offset) var(--hard-offset) 0 var(--plate, var(--neu-ink));
-  --cn-plate-half: calc(var(--hard-offset) * .125) calc(var(--hard-offset) * .125) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) * .25) calc(var(--hard-offset) * .25) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) * .375) calc(var(--hard-offset) * .375) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) / 2) calc(var(--hard-offset) / 2) 0 var(--plate, var(--neu-ink));
-  --cn-plate-hover: calc((var(--hard-offset) + 1px) * .25) calc((var(--hard-offset) + 1px) * .25) 0 var(--plate, var(--neu-ink)), calc((var(--hard-offset) + 1px) * .5) calc((var(--hard-offset) + 1px) * .5) 0 var(--plate, var(--neu-ink)), calc((var(--hard-offset) + 1px) * .75) calc((var(--hard-offset) + 1px) * .75) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) + 1px) calc(var(--hard-offset) + 1px) 0 var(--plate, var(--neu-ink));
+/* A plate stacks one color at even steps to make a solid side. Every state keeps the same layer count so the press interpolates. */
+:where(.btn-primary, .btn-secondary, .segmented > *, .accent-card) {
+  --cn-plate: calc(var(--hard-offset) * .25) calc(var(--hard-offset) * .25) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) * .5) calc(var(--hard-offset) * .5) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) * .75) calc(var(--hard-offset) * .75) 0 var(--plate, var(--neu-ink)), calc(var(--hard-offset) * 1) calc(var(--hard-offset) * 1) 0 var(--plate, var(--neu-ink));
+  --cn-plate-flush: 0 0 0 var(--plate, var(--neu-ink)), 0 0 0 var(--plate, var(--neu-ink)), 0 0 0 var(--plate, var(--neu-ink)), 0 0 0 var(--plate, var(--neu-ink));
+  --cn-plate-hover: calc((var(--hard-offset) + 1px) * .25) calc((var(--hard-offset) + 1px) * .25) 0 var(--plate, var(--neu-ink)), calc((var(--hard-offset) + 1px) * .5) calc((var(--hard-offset) + 1px) * .5) 0 var(--plate, var(--neu-ink)), calc((var(--hard-offset) + 1px) * .75) calc((var(--hard-offset) + 1px) * .75) 0 var(--plate, var(--neu-ink)), calc((var(--hard-offset) + 1px) * 1) calc((var(--hard-offset) + 1px) * 1) 0 var(--plate, var(--neu-ink));
 }
 
 /* --cn-fill-ramp lights --cn-fill from the top left. --cn-fill is registered so it can transition. */
 @property --cn-fill { syntax: "<color>"; inherits: false; initial-value: transparent; }
-:where(.btn-primary, .checkbox, .mark, .progress-track span), :where(.switch)::after {
+:where(.btn-primary, .btn-ghost, .segmented > *, .stepper > *, .checkbox, .radio, .switch, .mark, .progress-track span, .cn-engaged) {
   --cn-fill: var(--accent);
   --cn-fill-ramp: linear-gradient(165deg,
     oklch(from var(--cn-fill) calc(l + .035) c h),
@@ -279,9 +286,21 @@
   --hard-offset: 2px;
   --control-h: 1.75rem;
   --control-h-sm: max(24px, 1.625rem); /* 26px, never under the 24px target floor */
-  --cn-radius-panel: var(--cn-radius-card);
+  --cn-radius-panel: 12px;
+  --cn-radius-card: 10px;
+  --cn-radius-control: 6px;
+  --cn-radius-control-sm: 6px;
+  --cn-radius-chip: 5px;
+  --cn-grid-gap: var(--space-5);
+  --neu-raised: 8px 9px 20px var(--neu-dark);
+  --neu-inset-field: inset 1px 2px 5px -1px rgb(8 8 14 / .8), inset -1px -1px 4px -1px rgb(8 8 14 / .45);
+  --neu-inset-invalid: inset 3px 4px 8px rgb(8 8 14 / .8);
+  --neu-raised-soft: 3px 3px 8px var(--neu-dark);
+  --neu-raised-hover: 4px 4px 10px var(--neu-dark);
+  --neu-plate-cast: 2px 3px 9px var(--neu-dark);
   --band-h: 44px;
-  --band-pad: var(--space-2) var(--space-4);
+  --band-inset: var(--space-4);
+  --band-pad: var(--space-2) var(--band-inset);
   --band-title-size: var(--cn-type-ui-size);
   --body-pad: var(--space-3) var(--space-4);
   --cell-pad: var(--space-1) var(--space-2);
@@ -382,20 +401,14 @@ a:hover { color: var(--cn-interactive-hover); text-decoration-color: currentColo
 /* More contrast. */
 @media (prefers-contrast: more) {
   :root {
-    --cn-fg-body: var(--text);
-    --cn-fg-muted: var(--subtext-1);
+    --cn-fg-muted: var(--text);
     --cn-fg-placeholder: var(--subtext-0);
     --cn-fg-faint: var(--overlay-2);
-    --edge: var(--overlay-0);
-    --edge-soft: var(--surface-1);
+    --edge: var(--overlay-1);
+    --edge-soft: var(--surface-2);
     --edge-strong: var(--overlay-1);
     --control-edge: var(--overlay-2);
-    --cn-field-ring: inset 0 0 0 1px var(--overlay-2);
-    --cn-carve-ring: inset 0 0 0 1px var(--overlay-2);
-    --cn-well-ring: inset 0 0 0 1px var(--surface-2);
-    --neu-dark: rgb(8 8 14 / .88);
-    --neu-shade: rgb(8 8 14 / .86);
-    --neu-near: rgb(8 8 14 / .9);
+    --control-mark: var(--text);
     --disabled-opacity: .8;
     --grain: 0;
   }
@@ -413,11 +426,12 @@ a:hover { color: var(--cn-interactive-hover); text-decoration-color: currentColo
 /* Forced colors drop box-shadow, so rings and carves need real edges. */
 @media (forced-colors: active) {
   :focus-visible { outline-color: Highlight !important; }
-  /* Engaged and selected states lose their fill, so they draw a Highlight rim. */
-  :is(.cn-engaged, .segmented > :is(.active, [aria-pressed="true"], [aria-checked="true"]), .btn-ghost:is([aria-pressed="true"], [aria-current], [aria-expanded="true"])) { border-color: Highlight !important; }
+  /* Chosen and checked states lose their fill, so they draw a Highlight rim. */
+  :is(.cn-engaged, .segmented > :is(.active, [aria-pressed="true"], [aria-checked="true"]), .stepper > :is(.active, [aria-current="step"]), .btn-ghost:is([aria-pressed="true"], [aria-current], [aria-expanded="true"])) { border-color: Highlight !important; background-image: none !important; }
   /* Box-shadow carves vanish, so carved fields and wells draw an edge. */
-  :is(.input, .field :is(input, select, textarea), .well, .terminal, .codeblock, .command, .stepper > *, .progress-track) { outline: 1px solid CanvasText; outline-offset: -1px; }
-  .checkbox, .radio { border-color: CanvasText !important; }
+  :is(.input, .field :is(input, select, textarea), .well, .terminal, .codeblock, .command, .progress-track) { outline: 1px solid CanvasText; outline-offset: -1px; }
+  .checkbox, .radio { border-color: CanvasText !important; background-image: none !important; }
+  .switch { background-image: none !important; }
   .switch, .switch::after { outline: 1px solid CanvasText !important; outline-offset: -1px; }
   /* The edge outline above would replace the focus ring, so restore it. */
   .switch:focus-visible { outline: 2px solid Highlight !important; outline-offset: 3px !important; }
@@ -426,7 +440,8 @@ a:hover { color: var(--cn-interactive-hover); text-decoration-color: currentColo
     border-color: Highlight !important;
     background: Highlight !important;
   }
-  :is(.btn-primary, .checkbox:checked, .mark, .progress-track span)::before { display: none; }
+  .checkbox:checked::after { background: HighlightText; }
+  :is(.btn-primary, .btn-ghost, .segmented > *, .stepper > *, .checkbox, .switch, .mark, .progress-track span)::before { display: none !important; }
   /* Forced colors would repaint the masked status glyph as Canvas. */
   .field small::before { forced-color-adjust: none; background: CanvasText !important; }
 }

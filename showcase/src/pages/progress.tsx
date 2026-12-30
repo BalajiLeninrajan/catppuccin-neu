@@ -98,9 +98,9 @@ export default function ProgressPage() {
       <Props
         title="Classes and tokens"
         rows={[
-          { name: ".progress-track", values: "track", notes: "An inset pill." },
+          { name: ".progress-track", values: "track", notes: "An inset bar, 12px tall." },
           { name: ".progress-track > span", values: "width: 0 to 100%", default: "width: 0", notes: "The fill. Set its width inline." },
-          { name: ".progress-track.is-lg", values: "modifier", notes: "12px tall, for the one bar a page is about." },
+          { name: ".progress-track.is-lg", values: "modifier", notes: "16px tall, for the one bar a page is about." },
           { name: "--progress-fill", values: "a color or a gradient", default: "the accent ramp", notes: "Re-keys the fill for one track." },
         ]}
       />

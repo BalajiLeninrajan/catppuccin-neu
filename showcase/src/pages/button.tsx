@@ -186,8 +186,8 @@ export default function ButtonPage() {
         <button class="btn is-icon is-lg" aria-label="Settings"><GearIcon /></button>
       </Demo>
 
-      <Demo title="Dashed" classes="btn btn-ghost is-dashed">
-        <button class="btn btn-ghost is-dashed" style="width: 100%">
+      <Demo title="Open slot" classes="btn btn-ghost is-slot">
+        <button class="btn btn-ghost is-slot" style="width: 100%">
           + Add team member
         </button>
       </Demo>
@@ -199,7 +199,7 @@ export default function ButtonPage() {
 <button class="btn btn-ghost is-sm" aria-pressed="true">Compact rows</button>
 <button class="btn btn-ghost is-danger">Delete workspace</button>
 <button class="btn is-icon cn-tone-red" aria-label="Delete row">…svg…</button>
-<button class="btn btn-ghost is-dashed">+ Add team member</button>
+<button class="btn btn-ghost is-slot">+ Add team member</button>
 <button class="btn btn-primary" aria-busy="true" aria-disabled="true">Save changes</button>
 <button class="btn btn-secondary" aria-disabled="true"
         data-tip="Connect a payment method first" aria-describedby="upgrade-tip">Upgrade plan</button>
@@ -212,17 +212,16 @@ export default function ButtonPage() {
           { name: ".btn", values: "base class", notes: "Compose with one variant." },
           { name: ".btn-primary", notes: "The main action. One per view." },
           { name: ".btn-secondary", notes: "The default for anything clickable." },
-          { name: ".btn-ghost", values: "[aria-pressed=\"true\"] / [aria-current] / [aria-expanded=\"true\"]", notes: "No fill and no plate. Engaged when pressed, current or expanded." },
+          { name: ".btn-ghost", values: "[aria-pressed=\"true\"] / [aria-current] / [aria-expanded=\"true\"]", notes: "A mauve label with no fill and no shadow. Solid mauve when pressed, current or expanded." },
           { name: ".btn-ghost.is-danger", notes: "A destructive action." },
-          { name: ".btn-ghost.is-dashed", notes: "An open slot, such as an add row." },
+          { name: ".btn-ghost.is-slot", notes: "A carved open slot, such as an add row." },
           { name: ".btn.is-icon", values: ".cn-tone-* · .is-lg", notes: "Square, glyph only. Needs aria-label." },
           { name: ".btn-text", notes: "Inline text button with no padding." },
           { name: ".is-sm / .is-lg", values: "on .btn", notes: "Toolbar size, and the one hero action." },
-          { name: ":disabled", notes: "Dims and loses the plate. Drops focus." },
+          { name: ":disabled", notes: "A flat grey body with a dim label. Drops focus." },
           { name: "[aria-disabled=\"true\"]", values: "on .btn", notes: "Looks disabled, stays focusable." },
           { name: "[aria-busy=\"true\"]", values: "on .btn", notes: "A spinner replaces the label. The width holds." },
           { name: "--grain", default: ".22", notes: "Grain on solid accent fills. 0 turns it off." },
-          { name: "--plate", default: "var(--neu-ink)", notes: "The plate color." },
           { name: "--control-h", default: "46px", notes: "28px under data-density=\"compact\"." },
         ]}
       />

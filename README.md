@@ -5,8 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/BalajiLeninrajan/catppuccin-neu/blob/main/LICENSE)
 
 A CSS-only dark design system in [Catppuccin](https://catppuccin.com/)
-Mocha. Surfaces are carved and raised with soft shadows, and clickable
-controls rest on a solid plate.
+Mocha. Surfaces are carved and raised with soft shadows and no outlines.
+Primary and secondary buttons and accent cards stand on a hard plate.
+Solid mauve marks what is chosen, so a dim screen still reads.
 
 Docs and every component: [catppuccin-neu.balajileninrajan.dev](https://catppuccin-neu.balajileninrajan.dev)
 
@@ -20,7 +21,7 @@ Docs and every component: [catppuccin-neu.balajileninrajan.dev](https://catppucc
 With a bundler:
 
 ```sh
-pnpm add github:BalajiLeninrajan/catppuccin-neu#v2.0.1
+pnpm add github:BalajiLeninrajan/catppuccin-neu#v3.0.0
 ```
 
 ```js
@@ -30,10 +31,10 @@ import "catppuccin-neu/css/index.css";
 From the CDN, for a page with no `package.json`:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/BalajiLeninrajan/catppuccin-neu@v2.0.1/css/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/BalajiLeninrajan/catppuccin-neu@v3.0.0/css/index.css" />
 ```
 
-Pin a full tag. `@main` and `@v2` float and re-cache every 12 hours. Link
+Pin a full tag. `@main` and `@v3` float and re-cache every 12 hours. Link
 `index.css`, not the three files, so the layer wrappers survive.
 
 For a page with a `package.json` but no bundler, copy the CSS in a
@@ -72,7 +73,8 @@ CSS is unlayered and beats both, so overrides never need `!important`.
 - Recipe classes are unprefixed. `.btn`, `.panel`, `.input` and `.data-table` collide with any other CSS that uses those names.
 - Dark only. There is no light palette.
 - No script ships. Overlays use `<dialog>`, `showModal()` and `close()`. Copy buttons and toasts need your own listener.
-- Depth reads correctly only on the ground it was tuned for: a mantle page with panels and plated controls on base. Keep your page on `--cn-surface-page`.
+- Depth reads correctly only on the ground it was tuned for: a mantle page with panels and controls on base. Keep your page on `--cn-surface-page`.
+- The edges of panels and fields are shadows, at about 1.2:1. `prefers-contrast: more` and forced colors draw real edges.
 - The sizes and tracking assume Inter and JetBrains Mono. The fallback stacks stay readable but look different.
 
 ## Development

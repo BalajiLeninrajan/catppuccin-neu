@@ -94,7 +94,7 @@ function InvoiceTable() {
         <div class="segmented cn-fit" role="group" aria-label="Invoice status">
           {VIEWS.map((v, i) => (
             <button key={v.id} type="button" aria-pressed={i === view ? "true" : "false"} onClick={() => select(i)}>
-              {v.label}
+              <b>{v.label}</b>
             </button>
           ))}
         </div>

@@ -74,7 +74,7 @@ export default function ChipPage() {
   return (
     <Doc
       title="Chip"
-      lede="The outlined .chip holds a fact such as a count or a version. The carved .tag holds a status through --tone."
+      lede="The flat grey .chip holds a fact such as a count or a version. The tinted .tag holds a status through --tone."
     >
       <Demo title="Chip" classes="chip" row>
         <span class="chip">v2.4.1</span>
@@ -116,7 +116,7 @@ export default function ChipPage() {
       </Demo>
 
       <p class="cn-copy">
-        A chip on an <code class="cn-code-inline">a</code> or a <code class="cn-code-inline">button</code> stands on a plate and presses. Use it for a link or an action on one fact.
+        A chip on an <code class="cn-code-inline">a</code> or a <code class="cn-code-inline">button</code> is raised and presses. Use it for a link or an action on one fact.
       </p>
 
       <Demo title="Status tag" classes="tag cn-tone-success > svg + word" row>
@@ -160,9 +160,9 @@ export default function ChipPage() {
       <Props
         title="Classes and tokens"
         rows={[
-          { name: ".chip", values: "span, a or button", notes: "An outlined pill for one fact. One line." },
-          { name: ":is(a, button).chip", values: ":disabled", notes: "Stands on a plate and presses." },
-          { name: ".tag", values: "span", notes: "A carved status label in --tone. Always holds a word." },
+          { name: ".chip", values: "span, a or button", notes: "A flat grey label for one fact. One line." },
+          { name: ":is(a, button).chip", values: ":disabled", notes: "Raised, with a mauve label. Goes flush while held, and flat grey when disabled." },
+          { name: ".tag", values: "span", notes: "A tinted status label in --tone. Always holds a word." },
           { name: ".chip svg / .tag svg", values: "one leading glyph", notes: "Decorative, aria-hidden." },
           { name: "--tone", values: ".cn-tone-danger / -warning / -success / -info · .cn-tone-red / -green / -peach / -yellow / -blue / -mauve", default: "var(--cn-info)", notes: "Set it with a tone utility or inline." },
           { name: ".mark", values: "28px square", default: "--accent: var(--mauve)", notes: "An identity square. Set --accent per record." },

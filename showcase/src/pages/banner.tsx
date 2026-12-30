@@ -17,7 +17,7 @@ export default function BannerPage() {
       lede="An inline message band in a tone, placed in the flow where the message applies."
     >
       <p class="cn-copy">
-        One <code class="cn-code-inline">.cn-tone-*</code> utility sets <code class="cn-code-inline">--tone</code>, which drives the glyph color, the tint and the edge.
+        One <code class="cn-code-inline">.cn-tone-*</code> utility sets <code class="cn-code-inline">--tone</code>, which drives the glyph color and the tint.
       </p>
 
       <Demo title="Tones with a leading glyph" classes="banner cn-tone-{tone} > svg + text">

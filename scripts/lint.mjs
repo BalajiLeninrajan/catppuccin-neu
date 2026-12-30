@@ -85,9 +85,8 @@ const CHECKS = {
    var() and color-mix(in srgb), then checks each PAIRS row with the default
    tokens and with the prefers-contrast: more tokens. */
 const GROUNDS = ["--cn-surface-page", "--cn-surface-raised", "--cn-surface-overlay"];
-const TEXT_GROUNDS = [...GROUNDS, "--cn-surface-sunken"];
+const TEXT_GROUNDS = [...GROUNDS, "--cn-surface-sunken", "--cn-surface-field"];
 const STATUS = ["--cn-danger", "--cn-warning", "--cn-success", "--cn-info"];
-const ROW_HOVER = "color-mix(in srgb, var(--cn-interactive) 16%, var(--base))";
 const fill = (role, pct) => `color-mix(in srgb, var(${role}) ${pct}%, transparent)`;
 
 /* [foreground, grounds, floor, what, mode]. A foreground or ground is a
@@ -97,17 +96,21 @@ const fill = (role, pct) => `color-mix(in srgb, var(${role}) ${pct}%, transparen
 const PAIRS = [
   ["--cn-fg", TEXT_GROUNDS, 7, "headings and values"],
   ["--cn-fg-body", TEXT_GROUNDS, 7, "running text, ledes and cells"],
-  ["--cn-fg-muted", TEXT_GROUNDS, 5.5, "meta and help text"],
+  ["--cn-fg-muted", TEXT_GROUNDS, 6.5, "meta and help text"],
   ["--cn-fg-placeholder", TEXT_GROUNDS, 4.5, "placeholders"],
-  ["--cn-fg-body", ["--wash", ROW_HOVER], 4.5, "body text on an engaged or hovered row"],
-  ["--cn-fg-muted", ["--wash", ROW_HOVER], 4.5, "muted text on an engaged or hovered row"],
+  ["--cn-fg-body", ["--wash"], 7, "body text on a hovered row"],
+  ["--cn-fg-muted", ["--wash"], 5.5, "muted text on a hovered row"],
   ["--cn-interactive", [...GROUNDS, "--wash"], 4.5, "links and mauve text"],
-  ["--cn-fg-on-accent", ["--cn-interactive", "--cn-interactive-hover"], 4.5, "text on the primary"],
+  ["--cn-fg-on-accent", ["--cn-interactive", "--cn-interactive-hover"], 4.5, "text on the primary and on a chosen option"],
   ...STATUS.map((s) => [s, GROUNDS, 4.5, "status text"]),
   ...STATUS.map((s) => [s, GROUNDS.flatMap((g) => [[fill(s, 4), g], [fill(s, 12), g]]), 4.5, "status text on its own tint and wash"]),
+  ["--cn-fg-faint", ["--cn-surface-disabled"], 3, "a disabled button's label"],
   ["--cn-focus", GROUNDS, 3, "the focus ring"],
-  ["--control-edge", GROUNDS, 3, "control edges, the slider thumb and a hovered field's ring"],
-  ["--engaged-edge", [...GROUNDS, "--wash"], 3, "the engaged rim"],
+  ["--cn-interactive", TEXT_GROUNDS, 3, "a chosen, checked or filled control"],
+  ["--control-mark", ["--cn-surface-sunken"], 3, "the mark of an off control"],
+  ["--cn-danger", [["color-mix(in srgb, var(--cn-danger) 20%, var(--cn-surface-sunken))"]], 3, "the glyph and mark of an invalid control"],
+  ["--edge", GROUNDS, 3, "a panel's or control's edge", "prefers-contrast"],
+  ["--control-edge", GROUNDS, 3, "a checkbox's or switch's edge", "prefers-contrast"],
   ["@field-ring", GROUNDS, 3, "a resting field's ring", "prefers-contrast"],
 ];
 

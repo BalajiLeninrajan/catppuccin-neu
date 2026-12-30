@@ -126,11 +126,10 @@ export default function SegmentedPage() {
         title="Classes and tokens"
         rows={[
           { name: ".segmented", values: "wrapper", notes: "Styles every direct child, buttons or labels." },
-          { name: "[aria-pressed=\"true\"] / [aria-checked=\"true\"] / .active", values: "on a child", notes: "The selection." },
-          { name: ":disabled", values: "on a button", notes: "Dims and loses the plate." },
+          { name: "[aria-pressed=\"true\"] / [aria-checked=\"true\"] / .active", values: "on a child", notes: "The selection: solid mauve, pressed in." },
+          { name: ":disabled", values: "on a button", notes: "A flat grey body with a dim label." },
           { name: ".is-stacked", values: "modifier", notes: "A vertical list for options with a description." },
           { name: "<b> / <small>", values: "inside a child", notes: "The option title and a hint line." },
-          { name: "--plate", default: "var(--neu-ink)", notes: "The plate under each unselected option." },
         ]}
       />
     </Doc>

@@ -142,7 +142,7 @@ export default function PageFurniturePage() {
           { name: ".wordmark", values: "> .mark · .is-lg · .is-sm", notes: "The brand text. An em inside turns mauve." },
           { name: ".page-main", values: ".is-narrow · .is-reading", notes: "The centered page column." },
           { name: "--page-width", values: "length", default: "1440px", notes: "Sets the column width for one page." },
-          { name: ".page-footer", values: "footer", notes: "A hairline rule and metadata." },
+          { name: ".page-footer", values: "footer", notes: "Metadata at the foot of the page." },
           { name: ".app-shell", values: ".is-fixed", notes: "A viewport-tall column. is-fixed keeps the page from scrolling." },
           { name: ".cn-skip-link", values: "a", notes: "Hidden until focused." },
           { name: ".live-dot", values: "span", notes: "A pulsing dot in currentColor." },

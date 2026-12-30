@@ -36,27 +36,27 @@ export default function DepthPage() {
       title="Depth"
       lede="Every elevation is one of a small set of shadows, lit from one light at the top left."
     >
-      <Demo title="Four heights, on the page" classes="well · (the ground) · panel · cn-bg-base cn-edge cn-hard · panel is-tilted">
+      <Demo title="Four heights, on the page" classes="well · (the ground) · cn-raised-soft · panel · panel is-tilted">
         <div class="cn-stack cn-gap-32" style="width:100%">
           <div style={THREE_UP}>
-            <Height name="Below the ground" cls=".well" note="One dark wall from the top left, the sunken fill and a quiet even ring.">
+            <Height name="Below the ground" cls=".well" note="One dark wall from the top left over the crust fill.">
               <div class="well cn-meta" style={SPEC_BOX}>Search invoices</div>
             </Height>
             <Height name="The ground" cls="--cn-surface-page" note="Mantle and nothing else.">
               <div class="cn-meta" style={SPEC_BOX}>Invoice #1042</div>
             </Height>
-            <Height name="Raised, soft foot" cls=".panel" note="The base fill, a hairline, 1px of ink and a cast.">
-              <div class="panel cn-meta" style={SPEC_BOX}>Revenue</div>
+            <Height name="Raised, a control" cls=".cn-raised-soft" note="Base on a short shadow.">
+              <div class="cn-bg-base cn-raised-soft cn-r-control cn-meta" style={SPEC_BOX}>Export</div>
             </Height>
           </div>
           <div style={THREE_UP}>
-            <Height name="Raised, hard plate" cls=".cn-hard" note="A 4px block of ink replaces the cast.">
-              <div class="cn-bg-base cn-edge cn-hard cn-r-card cn-meta" style={SPEC_BOX}>Export</div>
+            <Height name="Raised, a panel" cls=".panel" note="Base on a long shadow.">
+              <div class="panel cn-meta" style={SPEC_BOX}>Revenue</div>
             </Height>
-            <Height name="The same plate, tipped" cls=".is-tilted" note="The one tilted aside, turned 1.2deg with its text on the 4px plate.">
+            <Height name="The same panel, tipped" cls=".is-tilted" note="The one tilted aside, turned 1.4deg.">
               <div class="panel is-tilted cn-meta" style={SPEC_BOX}>This month</div>
             </Height>
-            <Height name="Floating" cls="--shadow-pop" note="The overlay fill, no contact edge, the pop shadow.">
+            <Height name="Floating" cls="--shadow-pop" note="The overlay fill and the pop shadow.">
               <div class="cn-r-card cn-meta" style={`${SPEC_BOX};border:1px solid var(--edge-strong);background:var(--cn-surface-overlay);box-shadow:var(--shadow-pop)`}>Invoice sent</div>
             </Height>
           </div>
@@ -64,8 +64,10 @@ export default function DepthPage() {
       </Demo>
 
       <p class="cn-copy">
-        A soft foot means a panel resting on the page. A hard plate means
-        something you can click, an accent card or the one tilted aside.
+        Black on mantle reaches about 1.2:1 at most, so a shadow alone
+        vanishes on a dim screen. It is the look and never the only cue: a
+        chosen option is solid mauve, a pressable label is mauve text and an
+        off control carries a pale mark.
       </p>
 
       <Demo
@@ -74,12 +76,7 @@ export default function DepthPage() {
         row
       >
         <Cube cls="cn-raised" />
-        <div style="display:grid;gap:12px;justify-items:center">
-          <span class="avatar" aria-hidden="true">AK</span>
-          <code class="cn-code-meta">
-            cn-raised-soft
-          </code>
-        </div>
+        <Cube cls="cn-raised-soft" />
         <div style="display:grid;gap:12px;justify-items:center">
           <div class="well cn-r-card" style="width:128px;height:128px" />
           <code class="cn-code-meta">
@@ -123,50 +120,25 @@ export default function DepthPage() {
 
       <p class="cn-copy">
         The inner panel rests on its parent, so it takes{" "}
-        <code class="cn-code-inline">--neu-raised-soft</code> and a lit top
-        edge.
+        <code class="cn-code-inline">--neu-raised-soft</code> and the card
+        radius.
       </p>
 
-      <Demo title="The hard plate" classes='cn-hard · style="--plate:#cba6f7"' row>
-        <Cube cls="cn-hard cn-edge" label="cn-hard" />
-        <Cube cls="cn-hard cn-edge" label="--plate" style="--plate:#cba6f7" />
-      </Demo>
-
-      <Demo title="Press these" classes="cn-pressable | cn-hard cn-pressable-slide | cn-engaged" row>
-        <button
-          type="button"
-          class="btn cn-bg-base cn-text-text cn-edge cn-raised-soft cn-pressable"
-        >
+      <Demo title="Press these" classes="cn-raised-soft cn-pressable | cn-engaged" row>
+        <button type="button" class="btn cn-bg-base cn-text-mauve cn-edge cn-raised-soft cn-pressable">
           Save changes
         </button>
-        <button
-          type="button"
-          class="btn cn-bg-base cn-text-text cn-edge cn-hard cn-pressable-slide"
-        >
-          Export invoices
-        </button>
-        <button
-          type="button"
-          class="btn cn-bg-base cn-text-text cn-edge cn-engaged"
-        >
+        <button type="button" class="btn cn-edge cn-engaged">
           Notifications on
         </button>
       </Demo>
-
-      <p class="cn-copy">
-        <code class="cn-code-inline">cn-pressable-slide</code> needs{" "}
-        <code class="cn-code-inline">cn-hard</code>: the control slides
-        halfway onto its own plate.{" "}
-        <code class="cn-code-inline">cn-engaged</code> colors a border, so
-        give the element one.
-      </p>
 
       <Demo title="Radius roles" classes="cn-r-panel / cn-r-card / cn-r-control / cn-r-chip / cn-r-pill / cn-r-round" row>
         {[
           ["panel", "16px"],
           ["card", "12px"],
           ["control", "8px"],
-          ["chip", "4px"],
+          ["chip", "6px"],
           ["pill", "999px"],
           ["round", "50%"],
         ].map(([role, value]) => (
@@ -186,19 +158,22 @@ export default function DepthPage() {
       <Props
         title="Shadow tokens and utilities"
         rows={[
-          { name: "--neu-raised", values: ".cn-raised", notes: "Panels and cards: a contact edge, a dark foot and a cast." },
-          { name: "--neu-raised-soft", values: ".cn-raised-soft", notes: "Avatars and a panel inside a panel." },
-          { name: "--neu-inset", values: ".cn-inset", notes: "Wells and engaged states." },
-          { name: "--neu-inset-soft", notes: "Fields, held presses, stepper pills." },
-          { name: "--shadow-pop", notes: "Overlays only. Pair it with --cn-surface-overlay and an --edge-strong border." },
-          { name: "--edge / --edge-soft / --edge-strong", notes: "The hairline of a raised surface, an inner separator, the hairline of an overlay." },
-          { name: ".cn-hard", notes: "The hard plate, for anything you can click." },
-          { name: "--plate", values: "any color", default: "the shadow ink", notes: "The plate's color. Set it inline to re-key one control." },
-          { name: "--hard-offset", values: "length", default: "4px", notes: "The plate's distance. 2px at compact density." },
-          { name: ".cn-pressable", notes: "Lifts 1px on hover and sinks while held." },
-          { name: ".cn-pressable-slide", notes: "The half-slide press. Only with .cn-hard." },
-          { name: ".cn-engaged", notes: "A chosen or toggled option: pressed in on the mauve wash, inside a mauve rim." },
-          { name: ".cn-r-{panel,card,control,chip,pill,round}", notes: "Radii by role. Compact density sets the panel radius to the card's." },
+          { name: "--neu-raised", values: ".cn-raised", notes: "Panels: one long shadow, down and to the right." },
+          { name: "--neu-raised-soft", values: ".cn-raised-soft", notes: "Link and button chips, and a panel inside a panel." },
+          { name: "--plate / --hard-offset", notes: "The color and depth of the hard side under primary and secondary buttons, unchosen options and accent cards." },
+          { name: "--neu-plate-cast", notes: "The soft shadow under a dark button's plate." },
+          { name: "--neu-plate-seam", notes: "The even shadow round a dark button or a card held flush." },
+          { name: "--neu-raised-hover", notes: "A raised chip under the pointer." },
+          { name: "--neu-raised-sm", notes: "Avatars and marks." },
+          { name: "--neu-inset", values: ".cn-inset", notes: "Wells and open accordions." },
+          { name: "--neu-inset-field", notes: "Fields and open slots. Carved on every side." },
+          { name: "--neu-inset-soft", notes: "Small carves: checkboxes, steps, the progress track." },
+          { name: "--neu-inset-fill", notes: "The carve on solid mauve." },
+          { name: "--shadow-pop", notes: "Overlays only." },
+          { name: "--edge / --edge-soft / --edge-strong", default: "transparent", notes: "The edges of a raised surface, a separator and an overlay. prefers-contrast: more gives them a color." },
+          { name: ".cn-pressable", notes: "Deepens its shadow on hover and goes flush while held." },
+          { name: ".cn-engaged", notes: "A chosen or toggled option: solid mauve, pressed in, with dark text." },
+          { name: ".cn-r-{panel,card,control,chip,pill,round}", notes: "Radii by role. Compact density steps every radius down." },
         ]}
       />
     </Doc>

@@ -2,6 +2,33 @@
 
 Newest version first.
 
+## 3.0.0
+
+**Breaking.** Soft shadows replace outlines and hard plates. Shadows vanish
+on a dim screen, so fills, text and marks now carry every state.
+
+- The page stays on mantle and everything on it is base. The topbar takes the base fill, `--cn-surface-raised`, in place of the page fill. A page that paints its topbar mantle drops that.
+- Panels, controls, fields, tables, headers and overlays draw no line. `--edge`, `--edge-soft`, `--edge-strong` and `--control-edge` are transparent, and `prefers-contrast: more` gives them a color. A page that used one to draw its own line needs its own color.
+- Raised surfaces cast one dark shadow with no contact edge, lit top edge or light side. Link and button chips deepen their shadow on hover and go flush when pressed. A flush ghost carves in.
+- Primary and secondary buttons, unchosen segmented options and accent cards keep their hard plate. A press now slides the full depth and covers it, where it used to stop halfway. The plate loses its lit edge and the outline around the face. Secondary buttons and options add a soft shadow, `--neu-plate-cast`, to close the shape.
+- Disabled buttons, chips and segmented options are one flat grey body with a dim label, on `--cn-surface-disabled`.
+- Chosen options are solid mauve with the primary's ramp and grain: segmented options, engaged ghost buttons, the current step and `.cn-engaged`. They were a mauve wash inside a mauve rim.
+- Secondary buttons, ghost buttons, link and button chips and unchosen segmented options take a mauve label. Ghosts inside a `nav` stay in the body color until chosen.
+- An empty checkbox or radio shows a pale dot on crust. Both are 22px, and a chosen radio is solid mauve with a dark dot. `--control-mark` colors the dot and the off paddle.
+- The switch paddle is a flat 22px square that slides across with no tilt, spring or shadow, and looks the same size on and off.
+- Fields take a faint grey fill, `--cn-surface-field`, carved on every side by `--neu-inset-field`. An invalid field takes a red fill and a glyph in place of the red ring. A read-only field is plain text with no rule.
+- Body text is `--text` and muted text `--subtext-1`, each one stop brighter. Field, choice, tag and `.cn-label` text is 600. The stacked `.stat` label is no longer uppercase.
+- Radii: panel, card and control stay 16, 12 and 8px. Chips go from 4 to 6px, with new `--cn-radius-control-sm` (6px) and `--cn-radius-check` (5px). Field labels and help text line up with the field edge, without the 1px indent. Fields take the control radius. Chips, steps and marks take the chip radius in place of a full pill. Compact density steps every radius down.
+- `.cn-grid-*` gaps are 24 to 48px, and 24px at compact density. Segmented options sit 16px apart.
+- The progress track is 12px and `.is-lg` 16px. The slider track is 6px, with a flat 12px mauve thumb.
+- A segmented option with only a label centers it. A note that runs out of room drops under its label.
+- In a panel, the outer cells of a table and the ranked rows line up with the header title, on the new `--band-inset`. `.stat` has no side padding, so it lines up with the text around it.
+- A ghost button at either end of a `.panel-footer` lines up its label with the content, not its box. A bare icon button at the end of a panel, modal or drawer header does the same with its glyph.
+- The tilted panel turns 1.4deg and drops its plate.
+- Renamed: `.btn-ghost.is-dashed` is `.btn-ghost.is-slot`, a carve in place of a dashed outline.
+- Renamed: `--cn-plate-half` is `--cn-plate-flush`, a plate with no offset for a face held all the way down.
+- Removed: `.cn-hard`, `.cn-pressable-slide` (use `.cn-raised-soft` with `.cn-pressable`), `.cn-edge-dashed`, `--engaged-edge`, `--cn-lit-edge`, `--cn-gloss-inset`, `--cn-switch-glow`, `--cn-carve-ring`, `--shadow-mark`, `--neu-shade`, `--neu-near`, `--neu-dark-soft`, `--tone-edge` and `--tone-border`.
+
 ## 2.0.1
 
 - A `.legend-item` swatch reads `--tone` again when the item sets no `--series`. 0.5.0 moved the swatch to `--series` and dropped `--tone`, so a legend written for 0.4.1 drew every swatch in the accent. `--series` still wins when both are set, and an item that sets neither keeps the accent. A `--tone` set above the item does not reach the swatch.
@@ -67,11 +94,15 @@ No visual or API change from 0.5.0. It trims comments and docs prose.
 
 - Recipes no page renders: tabs, a menu, a listbox, a sidebar, charts, pagination, breadcrumbs, skeletons, a prose class, a second panel rank, a 12-column grid. A recipe enters when a page needs it.
 - A script module for keyboard models. The package is CSS only.
-- Removing the ornaments (tilt, gloss, scrim blur, spring, page-enter). They are the package's identity. Slop was repetition and inconsistency.
+- Removing the ornaments (tilt, grain, scrim blur, spring, page-enter). They are the package's identity. Slop was repetition and inconsistency.
 - A carved progress track. At 7px the carve reads as mud.
 - A sticky `::after` fade band on scrolling wells. It broke against the well's padding.
 - `display` with `allow-discrete` for div overlays. Native dialogs use it instead.
 - Three rocker switch designs: glyph halves, a seesaw fold and a hinged angled paddle. The sliding paddle reads clearest.
+- A shadow-only look with no fills behind the states. It passed axe and could not be read at low brightness.
+- A light shadow on the lit side of raised surfaces. On a dark ground it reads as grey haze.
+- Visible plate sides under panels and controls.
+- A grey tile or a thin edge for the empty checkbox. The pale dot reads better.
 - A hover card. A tooltip or a dialog covers it.
 - Mono for data roles. Numbers read better in sans with tabular figures.
 - Vendored CSS in every consumer. Copies drift from the installed package.

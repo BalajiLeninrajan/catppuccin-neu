@@ -134,9 +134,9 @@ export default function SelectionPage() {
           { name: ".choice", values: "label", notes: "Wraps the control and its text." },
           { name: ".checkbox", values: "input[type=\"checkbox\"]", notes: "A square well. Checked fills mauve." },
           { name: ".radio", values: "input[type=\"radio\"]", notes: "A round well. Checked presses in a mauve dot." },
-          { name: ".switch", values: "input[type=\"checkbox\"]", notes: "A rocker paddle. Checked slides it across and lights it mauve." },
+          { name: ".switch", values: "input[type=\"checkbox\"]", notes: "A flat square paddle that slides across. Off is a pale paddle on crust, on is a dark paddle on solid mauve." },
           { name: ":disabled", values: "on the input", notes: "Dims the control and its label." },
-          { name: "[aria-invalid=\"true\"]", values: "on a checkbox, a radio or their fieldset", notes: "A red edge on each unchecked box." },
+          { name: "[aria-invalid=\"true\"]", values: "on a checkbox, a radio or their fieldset", notes: "A red dot and tint in each unchecked box." },
         ]}
       />
     </Doc>
