@@ -135,10 +135,10 @@ export default function DepthPage() {
 
       <Demo title="Radius roles" classes="cn-r-panel / cn-r-card / cn-r-control / cn-r-chip / cn-r-pill / cn-r-round" row>
         {[
-          ["panel", "24px"],
-          ["card", "16px"],
-          ["control", "14px"],
-          ["chip", "8px"],
+          ["panel", "16px"],
+          ["card", "12px"],
+          ["control", "8px"],
+          ["chip", "6px"],
           ["pill", "999px"],
           ["round", "50%"],
         ].map(([role, value]) => (
