@@ -149,7 +149,8 @@
   /* A carve is one dark wall from the top left, with no light layer. */
   --neu-inset: inset 4px 4px 10px var(--neu-dark);
   --neu-inset-soft: inset 2px 2px 6px rgb(8 8 14 / .7);
-  --neu-inset-field: inset 3px 3px 8px rgb(8 8 14 / .75), inset -2px -2px 6px rgb(8 8 14 / .45);
+  /* Thin at the sides. A wide dark wall there makes the field look inset from its label. */
+  --neu-inset-field: inset 1px 3px 6px -1px rgb(8 8 14 / .8), inset -1px -2px 5px -1px rgb(8 8 14 / .45);
   --neu-inset-invalid: inset 6px 7px 14px rgb(8 8 14 / .8);
   /* The same wall on a solid accent fill. */
   --neu-inset-fill: inset 3px 3px 8px rgb(17 17 27 / .42);
@@ -292,7 +293,7 @@
   --cn-radius-chip: 5px;
   --cn-grid-gap: var(--space-5);
   --neu-raised: 8px 9px 20px var(--neu-dark);
-  --neu-inset-field: inset 2px 2px 6px rgb(8 8 14 / .75), inset -1px -1px 4px rgb(8 8 14 / .45);
+  --neu-inset-field: inset 1px 2px 5px -1px rgb(8 8 14 / .8), inset -1px -1px 4px -1px rgb(8 8 14 / .45);
   --neu-inset-invalid: inset 3px 4px 8px rgb(8 8 14 / .8);
   --neu-raised-soft: 3px 3px 8px var(--neu-dark);
   --neu-raised-hover: 4px 4px 10px var(--neu-dark);
